@@ -1,0 +1,196 @@
+{
+  "version": "1.0",
+  "language": "vi",
+  "description": "21 công thức Hook tiếng Việt cho kể chuyện & phim ngắn YouTube (0đ offline)",
+  "hooks": [
+    {
+      "id": "H01",
+      "name": "Đếm ngược thời khắc quyết định",
+      "category": "urgency",
+      "weight": 1.2,
+      "keywords": ["giây", "phút", "trước khi", "đếm ngược", "khoảnh khắc", "kịp"],
+      "pattern": "\\b(\\d+\\s*(giây|phút|giờ)|trước khi|đếm ngược|khoảnh khắc)\\b",
+      "example": "3 giây trước khi cánh cửa sập xuống, Minh nhận ra chiếc chìa khóa đã biến mất."
+    },
+    {
+      "id": "H02",
+      "name": "Con số cụ thể gây sốc",
+      "category": "specificity",
+      "weight": 1.15,
+      "keywords": ["người", "năm", "lần", "tỷ", "triệu", "giờ", "ngày"],
+      "pattern": "\\b\\d+\\s*(người|năm|lần|tỷ|triệu|giờ|ngày|tháng|vụ)\\b",
+      "example": "Suốt 12 năm, không một ai sống sót trở ra khỏi tầng hầm số 4."
+    },
+    {
+      "id": "H03",
+      "name": "Bí mật bị che giấu",
+      "category": "mystery",
+      "weight": 1.15,
+      "keywords": ["bí mật", "giấu", "che giấu", "sự thật", "chưa từng", "không ai biết"],
+      "pattern": "\\b(bí mật|che giấu|sự thật|chưa từng|không ai biết)\\b",
+      "example": "Bí mật đằng sau bức thư không chữ khiến cả dòng họ phải im lặng."
+    },
+    {
+      "id": "H04",
+      "name": "Nghịch lý trái ngược kỳ vọng",
+      "category": "paradox",
+      "weight": 1.1,
+      "keywords": ["nhưng", "ngược lại", "tưởng", "không ngờ", "hóa ra", "trái ngược"],
+      "pattern": "\\b(tưởng rằng|không ngờ|hóa ra|ngược lại|trái ngược)\\b",
+      "example": "Ai cũng tưởng nạn nhân đã chạy trốn, nhưng hóa ra anh ta chưa từng rời khỏi phòng."
+    },
+    {
+      "id": "H05",
+      "name": "Câu hỏi khơi gợi tò mò",
+      "category": "curiosity",
+      "weight": 1.05,
+      "keywords": ["tại sao", "vì sao", "nếu", "điều gì", "ai đã", "làm sao"],
+      "pattern": "(\\?|\\b(tại sao|vì sao|điều gì|ai đã|làm sao)\\b)",
+      "example": "Tại sao chiếc đồng hồ trong phòng kín lại dừng đúng lúc 0 giờ 15 phút?"
+    },
+    {
+      "id": "H06",
+      "name": "Cái giá phải trả và mất mát",
+      "category": "stakes",
+      "weight": 1.15,
+      "keywords": ["mất", "trả giá", "đánh đổi", "hy sinh", "sụp đổ", "biến mất"],
+      "pattern": "\\b(trả giá|đánh đổi|hy sinh|sụp đổ|biến mất|mất trắng)\\b",
+      "example": "Chỉ một chữ ký sai lầm, toàn bộ gia sản của ông Thành bỗng chốc biến mất."
+    },
+    {
+      "id": "H07",
+      "name": "Lời cảnh báo và điều cấm kỵ",
+      "category": "warning",
+      "weight": 1.1,
+      "keywords": ["đừng", "cấm", "cảnh báo", "tuyệt đối", "nguy hiểm", "hối hận"],
+      "pattern": "\\b(đừng bao giờ|cấm|cảnh báo|tuyệt đối không|hối hận)\\b",
+      "example": "Tuyệt đối đừng mở cửa khi nghe tiếng gõ ba nhịp lúc nửa đêm."
+    },
+    {
+      "id": "H08",
+      "name": "Phát hiện manh mối bất ngờ",
+      "category": "discovery",
+      "weight": 1.1,
+      "keywords": ["phát hiện", "tìm thấy", "dấu vết", "manh mối", "bức thư", "chìa khóa"],
+      "pattern": "\\b(phát hiện|tìm thấy|dấu vết|manh mối|bức thư|chìa khóa)\\b",
+      "example": "Dưới lớp gạch lát cũ, Lan tìm thấy một cuốn nhật ký thấm máu."
+    },
+    {
+      "id": "H09",
+      "name": "Phản bội và cú lật mặt",
+      "category": "twist",
+      "weight": 1.2,
+      "keywords": ["phản bội", "lừa", "giả vờ", "kẻ đứng sau", "bộ mặt thật", "đâm sau lưng"],
+      "pattern": "\\b(phản bội|giả vờ|kẻ đứng sau|bộ mặt thật|đâm sau lưng)\\b",
+      "example": "Người duy nhất đứng ra bảo vệ cô lại chính là kẻ đứng sau vụ mất tích."
+    },
+    {
+      "id": "H10",
+      "name": "Ranh giới sinh tử",
+      "category": "survival",
+      "weight": 1.2,
+      "keywords": ["chết", "mạng sống", "sống sót", "thở", "máu", "tử thần"],
+      "pattern": "\\b(mạng sống|sống sót|ngừng thở|vũng máu|tử thần|cái chết)\\b",
+      "example": "Nếu không tìm được lối thoát trước khi hết oxy, cả ba người sẽ chết ngạt."
+    },
+    {
+      "id": "H11",
+      "name": "Mở đầu giữa tâm bão hành động",
+      "category": "action",
+      "weight": 1.15,
+      "keywords": ["sập", "nổ", "chạy", "lao", "đập", "tiếng hét"],
+      "pattern": "\\b(sập xuống|phát nổ|lao ra|đập cửa|tiếng hét|vỡ tan)\\b",
+      "example": "Tiếng kính vỡ vang lên xé toạc màn đêm ngay khi Huy vừa bước qua ngưỡng cửa."
+    },
+    {
+      "id": "H12",
+      "name": "Tương phản Trước và Sau",
+      "category": "contrast",
+      "weight": 1.05,
+      "keywords": ["từng", "bây giờ", "chỉ sau", "biến thành", "đổi thay", "khoảng cách"],
+      "pattern": "\\b(đã từng|chỉ sau một|biến thành|thay đổi hoàn toàn)\\b",
+      "example": "Từng là thám tử lừng danh, chỉ sau một đêm anh trở thành nghi phạm số một."
+    },
+    {
+      "id": "H13",
+      "name": "Lời thú nhận gây chấn động",
+      "category": "confession",
+      "weight": 1.1,
+      "keywords": ["thú nhận", "tôi đã", "sai lầm", "tội lỗi", "chính tay", "lẽ ra"],
+      "pattern": "\\b(thú nhận|chính tay|tội lỗi|sai lầm lớn nhất)\\b",
+      "example": "Tôi đã tự tay đốt cháy bản di chúc đó để bảo vệ một lời nói dối."
+    },
+    {
+      "id": "H14",
+      "name": "Vòng lặp mở cam kết giải mã",
+      "category": "open_loop",
+      "weight": 1.0,
+      "keywords": ["tiết lộ", "lật mở", "giải mã", "chứng minh", "kết cục", "chương này"],
+      "pattern": "\\b(tiết lộ|lật mở|giải mã|kết cục|sẽ khiến bạn)\\b",
+      "example": "Chi tiết nhỏ ở phút thứ hai sẽ giải mã toàn bộ âm mưu của gia tộc."
+    },
+    {
+      "id": "H15",
+      "name": "Không gian cô lập ngột ngạt",
+      "category": "atmosphere",
+      "weight": 1.05,
+      "keywords": ["nửa đêm", "khóa chặt", "một mình", "bóng tối", "căn phòng", "hoang"],
+      "pattern": "\\b(nửa đêm|khóa chặt|một mình|bóng tối|căn phòng kín|bỏ hoang)\\b",
+      "example": "Căn phòng khóa trái từ bên trong, nhưng trên bàn lại có hai tách trà còn ấm."
+    },
+    {
+      "id": "H16",
+      "name": "Kẻ yếu đối đầu thế lực lớn",
+      "category": "conflict",
+      "weight": 1.1,
+      "keywords": ["chống lại", "quyền lực", "tuyệt vọng", "không cân sức", "áp đảo", "đơn độc"],
+      "pattern": "\\b(chống lại|quyền lực|tuyệt vọng|đơn độc|không cân sức)\\b",
+      "example": "Chỉ với một chiếc máy ghi âm cũ, cô đối đầu với cả hội đồng quản trị."
+    },
+    {
+      "id": "H17",
+      "name": "Chi tiết nhỏ rùng mình bất thường",
+      "category": "uncanny",
+      "weight": 1.1,
+      "keywords": ["im lặng", "lạnh lẽo", "nhìn chằm chằm", "nụ cười", "bóng đen", "rùng mình"],
+      "pattern": "\\b(im lặng đáng sợ|nhìn chằm chằm|nụ cười lạnh|bóng đen|rùng mình)\\b",
+      "example": "Bức ảnh gia đình chụp sáng nay bỗng dưng xuất hiện thêm một bóng người ở góc cửa."
+    },
+    {
+      "id": "H18",
+      "name": "Kéo trực tiếp khán giả vào tình huống",
+      "category": "direct_address",
+      "weight": 1.0,
+      "keywords": ["bạn", "hãy thử", "tưởng tượng", "đừng rời mắt", "nghe kỹ", "nhìn xem"],
+      "pattern": "\\b(hãy thử|tưởng tượng|đừng rời mắt|bạn sẽ làm gì)\\b",
+      "example": "Bạn sẽ làm gì nếu nhận được cuộc gọi từ chính số điện thoại của mình?"
+    },
+    {
+      "id": "H19",
+      "name": "Khoảng trống thông tin duy nhất",
+      "category": "info_gap",
+      "weight": 1.1,
+      "keywords": ["chỉ có một", "lý do duy nhất", "điều cuối cùng", "còn lại", "chưa kịp"],
+      "pattern": "\\b(chỉ có một|duy nhất|điều cuối cùng|chưa kịp nói)\\b",
+      "example": "Lý do duy nhất khiến hung thủ quay lại hiện trường không phải để xóa dấu vết."
+    },
+    {
+      "id": "H20",
+      "name": "Hạn chót nghẹt thở",
+      "category": "deadline",
+      "weight": 1.15,
+      "keywords": ["hạn chót", "trước bình minh", "đêm nay", "hết giờ", "muộn rồi", "không còn thời gian"],
+      "pattern": "\\b(hạn chót|trước bình minh|trong đêm nay|không còn thời gian)\\b",
+      "example": "Nếu không phá được mật mã trước bình minh, toàn bộ dữ liệu sẽ tự hủy."
+    },
+    {
+      "id": "H21",
+      "name": "Định mệnh và lời tiên tri đảo chiều",
+      "category": "fate",
+      "weight": 1.05,
+      "keywords": ["định mệnh", "lời nguyền", "số phận", "dự cảm", "báo trước", "ứng nghiệm"],
+      "pattern": "\\b(định mệnh|lời nguyền|số phận|dự cảm|ứng nghiệm)\\b",
+      "example": "Lời cảnh báo trên tấm bia đá năm xưa rốt cuộc đã ứng nghiệm đúng vào đêm nay."
+    }
+  ]
+}

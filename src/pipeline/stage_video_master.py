@@ -8,11 +8,12 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from src.audio.mastering import encode_without_mastering, master_loudness
-from src.core.models import RenderProps, ShotKind
+from src.core.models import Effects, RenderProps, Scene, ShotKind, Style, Visual
 from src.core.timeline_linter import lint_render_props
 from src.export.capcut_exporter import export_capcut_draft
 from src.export.otio_exporter import export_otio_timeline
 from src.export.srt import build_srt_entries, build_srt_from_props
+from src.packaging.shorts_extractor import extract_shorts_candidates
 from src.packaging.youtube import YouTubePackager
 from src.pipeline.context import PipelineContext
 from src.render.encoder_probe import probe_encoder_capability
@@ -418,43 +419,132 @@ def run_stage_master(ctx: PipelineContext) -> bool:
         return False
 
 
+def _build_props_from_storyboard(ctx: PipelineContext) -> Optional[RenderProps]:
+    """Tạo RenderProps tối thiểu từ storyboard.json để đóng gói YouTube khi chạy renderer ffmpeg."""
+    sb = ctx.state_mgr.load_state()
+    if not sb or not getattr(sb, "shots", None):
+        return None
+    fps = 24
+    scenes: List[Scene] = []
+    shot_type_map = {
+        "wide": "wide", "wide shot": "wide",
+        "medium": "medium", "medium shot": "medium",
+        "closeup": "closeup", "close-up": "closeup", "close up": "closeup",
+        "extreme_closeup": "extreme_closeup", "extreme close-up": "extreme_closeup",
+        "over_shoulder": "over_shoulder", "over-the-shoulder": "over_shoulder",
+    }
+    valid_motions = {"zoom_in", "rapid_zoom_in", "zoom_out", "pan_left", "pan_right", "static"}
+    for sh in sb.shots:
+        kind_val = str(getattr(getattr(sh, "kind", "story"), "value", getattr(sh, "kind", "story"))).lower()
+        act_val = str(getattr(getattr(sh, "narrative_act", "SETUP"), "value", getattr(sh, "narrative_act", "SETUP"))).upper()
+        raw_st = str(getattr(getattr(sh, "shot_type", "medium"), "value", getattr(sh, "shot_type", "medium"))).lower()
+        raw_cm = str(getattr(getattr(sh, "camera_motion", "static"), "value", getattr(sh, "camera_motion", "static"))).lower()
+        dur_frames = max(1, int(round(float(getattr(sh, "duration", 1.0) or 1.0) * fps)))
+        scenes.append(
+            Scene(
+                id=str(sh.shot_id),
+                kind=kind_val,
+                act=act_val,
+                raw_text=str(sh.raw_text or ""),
+                voice_text=str(getattr(sh, "voice_text", sh.raw_text) or ""),
+                speaker=str(getattr(sh, "speaker", "narrator") or "narrator"),
+                is_dialogue=bool(getattr(sh, "is_dialogue", False)),
+                on_screen_character_id=getattr(sh, "on_screen_character", None),
+                environment_id=str(getattr(sh, "environment_id", "default") or "default"),
+                shot_type=shot_type_map.get(raw_st, "medium"),
+                camera_motion=raw_cm if raw_cm in valid_motions else "static",
+                duration_in_frames=dur_frames,
+                audio=None,
+                words=[],
+                captions=[],
+                sfx=[],
+                visual=Visual(
+                    mode="full_image",
+                    image_src=None,
+                    background_src=None,
+                    character_src=None,
+                    clip_src=None,
+                    character_anchor=None,
+                    crop_rect=None,
+                    clip_duration_sec=None,
+                    clip_fit=None,
+                    face_rig=None,
+                ),
+                effects=Effects(rain="off", rain_region=None, flicker=False),
+                grade=None,
+                mouth_envelope=None,
+            )
+        )
+    return RenderProps(
+        schema_version=1,
+        chapter_id=str(sb.chapter_id or ctx.chapter_id),
+        title=str(sb.title or ctx.title or ctx.chapter_id),
+        fps=fps,
+        width=1920,
+        height=1080,
+        scenes=scenes,
+        ambience=[],
+        bgm=None,
+        style=Style(subtitles=True, letterbox_ratio=2.39, grain=True),
+    )
+
+
 def run_stage_package(ctx: PipelineContext) -> bool:
-    """Đóng gói tài nguyên YouTube (SRT, metadata, thumbnail)."""
+    """Đóng gói tài nguyên YouTube (SRT, metadata, thumbnail, Shorts EDL)."""
     print(f"\n[Stage: package] 📦 Đóng gói tài nguyên YouTube (SRT, metadata, thumbnail)...")
     props_path = ctx.chapter_dir / "render_props.json"
-    if not props_path.exists():
-        print(f"[Lỗi] Không tìm thấy {props_path}. Vui lòng chạy stage props trước.")
-        return False
+    props_data: Optional[Dict[str, Any]] = None
+    props_obj: Optional[RenderProps] = None
 
-    with open(props_path, "r", encoding="utf-8") as pf:
-        props_data = json.load(pf)
+    if props_path.exists():
+        with open(props_path, "r", encoding="utf-8") as pf:
+            props_data = json.load(pf)
+        props_obj = RenderProps.model_validate(props_data)
 
-    srt_path = ctx.chapter_dir / "video.srt"
-    srt_content = build_srt_from_props(props_data)
-    with open(srt_path, "w", encoding="utf-8") as sf:
-        sf.write(srt_content)
-    print(f" -> Đã xuất phụ đề chuẩn: {srt_path.name}")
+        srt_path = ctx.chapter_dir / "video.srt"
+        srt_content = build_srt_from_props(props_data)
+        with open(srt_path, "w", encoding="utf-8") as sf:
+            sf.write(srt_content)
+        print(f" -> Đã xuất phụ đề chuẩn: {srt_path.name}")
+    else:
+        print(f" -> [Cảnh báo] Chưa có {props_path.name}; fallback đóng gói YouTube từ storyboard.json.")
+        props_obj = _build_props_from_storyboard(ctx)
+        if props_obj is None:
+            print(" -> [Cảnh báo] Không tìm thấy render_props.json hay storyboard.json; bỏ qua stage package an toàn.")
+            return True
 
-    yt_packager = YouTubePackager(
-        project_root=ctx.scratch_manager.project_root if ctx.scratch_manager else Path(".")
-    )
+    project_root = ctx.scratch_manager.project_root if ctx.scratch_manager else Path(".")
+    yt_packager = YouTubePackager(project_root=project_root)
     meta_path = ctx.chapter_dir / "youtube_metadata.json"
-    props_obj = RenderProps.model_validate(props_data)
     yt_packager.generate_metadata(
         props=props_obj,
         draft_path=ctx.chapter_dir / "youtube_draft.json",
         output_path=meta_path,
     )
 
-    thumb_path = ctx.chapter_dir / "thumbnail_base.png"
-    render_cfg = ctx.settings.get("render", {})
-    yt_packager.export_thumbnail_base(
-        props_path=props_path,
-        output_image_path=thumb_path,
-        scratch_dir=ctx.scratch_manager.scratch_root if ctx.scratch_manager else None,
-        chapter_id=ctx.chapter_id,
-        gl=render_cfg.get("gl", "angle"),
-    )
+    try:
+        shorts_path = ctx.chapter_dir / "shorts_candidates.json"
+        extract_shorts_candidates(
+            props_data=props_data if props_data is not None else props_obj.model_dump(by_alias=True),
+            output_path=shorts_path,
+            hooks_config_path=project_root / "config" / "hooks_vi.json",
+        )
+    except Exception as exc:
+        print(f" -> [Cảnh báo] Bỏ qua trích xuất Shorts candidates: {exc}")
+
+    remotion_dir = project_root / "remotion"
+    if ctx.renderer == "remotion" and props_path.exists() and remotion_dir.exists():
+        thumb_path = ctx.chapter_dir / "thumbnail_base.png"
+        render_cfg = ctx.settings.get("render", {})
+        yt_packager.export_thumbnail_base(
+            props_path=props_path,
+            output_image_path=thumb_path,
+            scratch_dir=ctx.scratch_manager.scratch_root if ctx.scratch_manager else None,
+            chapter_id=ctx.chapter_id,
+            gl=render_cfg.get("gl", "angle"),
+        )
+    else:
+        print(f" -> [Cảnh báo] Bỏ qua render thumbnail Remotion (renderer={ctx.renderer}, props_exists={props_path.exists()}).")
 
     print(f"🎉 Gói tài nguyên YouTube đã sẵn sàng tại: output/{ctx.chapter_id}/")
     return True

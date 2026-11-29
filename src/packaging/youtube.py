@@ -7,7 +7,11 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from src.core.atomic_io import atomic_write_json
 from src.core.models import RenderProps, Scene
+from src.packaging.timestamps import format_timestamp_min_sec, generate_youtube_timestamps
+from src.packaging.title_lint import lint_youtube_packaging
+from src.story.hook_scorer import score_hook
 
 logger = logging.getLogger(__name__)
 
@@ -17,9 +21,6 @@ def safe_print(msg: str) -> None:
         print(msg)
     except UnicodeEncodeError:
         print(msg.encode("ascii", errors="replace").decode("ascii"))
-
-
-from src.packaging.timestamps import format_timestamp_min_sec, generate_youtube_timestamps
 
 
 class YouTubePackager:
@@ -123,6 +124,19 @@ class YouTubePackager:
             f"Cinematic YouTube thumbnail for {props.title}, dramatic moody lighting, mystery atmosphere, 16:9, hyperrealistic.",
         )
 
+        # 6. Advisory Lint (Title + Thumbnail) & Hook Scorer (0đ offline, không làm gãy pipeline)
+        max_text_words = int(template.get("thumbnail_guidelines", {}).get("max_text_words", 5))
+        lint_result = lint_youtube_packaging(
+            title=selected_title,
+            thumbnail_text=thumb_text,
+            max_text_words=max_text_words,
+            config_dir=self.config_dir,
+        )
+        hook_result = score_hook(
+            hook_text,
+            hooks_config_path=self.config_dir / "hooks_vi.json",
+        )
+
         metadata = {
             "title": selected_title,
             "alternative_titles": titles,
@@ -134,12 +148,13 @@ class YouTubePackager:
                 "prompt": thumb_prompt,
             },
             "has_timestamps": bool(timestamps_str),
+            "lint_warnings": lint_result["warnings"],
+            "title_lint": lint_result,
+            "hook_score": hook_result,
         }
 
         if output_path:
-            output_path.parent.mkdir(parents=True, exist_ok=True)
-            with open(output_path, "w", encoding="utf-8") as out_f:
-                json.dump(metadata, out_f, indent=2, ensure_ascii=False)
+            atomic_write_json(output_path, metadata, create_backup=True, indent=2, ensure_ascii=False)
             safe_print(f" -> Đã lưu YouTube metadata tại: {output_path}")
 
         return metadata

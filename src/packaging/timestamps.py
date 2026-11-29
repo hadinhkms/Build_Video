@@ -103,9 +103,12 @@ def generate_youtube_timestamps(scenes: List[Scene], fps: int = 24) -> Optional[
         )
         return None
 
+    # Bất biến YouTube Chapters: mục đầu tiên luôn neo tại 00:00
+    merged_segments[0]["start_sec"] = 0.0
+
     lines = ["⏳ MỐC THỜI GIAN (CHAPTERS):"]
-    for seg in merged_segments:
-        ts_str = format_timestamp_min_sec(seg["start_sec"])
+    for idx, seg in enumerate(merged_segments):
+        ts_str = "00:00" if idx == 0 else format_timestamp_min_sec(seg["start_sec"])
         lines.append(f"{ts_str} - {seg['name']}")
 
     return "\n".join(lines)

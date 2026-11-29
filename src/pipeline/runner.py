@@ -122,9 +122,8 @@ def execute_pipeline(
         if ctx.renderer != "capcut":
             if not run_stage_master(ctx):
                 return False
-            if ctx.renderer == "remotion":
-                if not run_stage_package(ctx):
-                    return False
+            if not run_stage_package(ctx):
+                return False
         return _run_optional_exports(ctx, export_capcut, export_otio)
     else:
         print(f"[Lỗi] Stage không hợp lệ: {stage}")
