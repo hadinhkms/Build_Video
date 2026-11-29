@@ -324,7 +324,7 @@ class TestOptGate1Acceptance(unittest.TestCase):
         self.assertLess(min(r["bundle_ms"] for r in cache_hits), 500)
 
     def test_audit_ffmpeg_stage_all_runs_master_so_output_is_promoted(self):
-        """--renderer ffmpeg --stage all phải gọi run_stage_master để promote video từ NVMe scratch về output/."""
+        """--renderer ffmpeg --stage all phải gọi run_stage_master (promote video) và run_stage_package (Wave 2 AC-W2.3)."""
         fake_ctx = self._make_context("ffmpeg_all_ch")
         fake_ctx.renderer = "ffmpeg"
         fake_ctx.stage = "all"
@@ -351,7 +351,8 @@ class TestOptGate1Acceptance(unittest.TestCase):
         m_props.assert_called_once()
         m_video.assert_called_once()
         m_master.assert_called_once()
-        m_package.assert_not_called()
+        # Wave 2 (AC-W2.3, commit 4c0c9fa) enabled run_stage_package for both remotion and ffmpeg in stage='all'
+        m_package.assert_called_once()
 
     def test_audit_find_prenorm_path_respects_active_renderer(self):
         """Khi cả .mkv và .mov cùng tồn tại trên scratch, phải ưu tiên đúng loại của renderer hiện tại."""
