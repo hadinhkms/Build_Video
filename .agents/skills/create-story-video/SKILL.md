@@ -122,3 +122,23 @@ Khi người dùng yêu cầu tinh chỉnh cục bộ trên `render_props.json` 
 - *"Tăng/giảm âm lượng nhạc nền (BGM)"*: cập nhật `bgm.volume` / `bgm.ducked_volume` qua `atomic_write_json` và chạy lại `lint_render_props`.
 - *"Đổi ảnh bối cảnh cảnh X"*: cập nhật `scenes[i].visual.background_src` (kiểm tra `Path.exists()`), xuất lại CapCut/OTIO nếu cần.
 - *"Chuẩn hóa phụ đề / kiểm tra lệch nhịp"*: chạy `lint_render_props` + `autofix_render_props` rồi ghi an toàn bằng `atomic_write_json`.
+
+---
+
+## 6. WAVE 2: YOUTUBE PACKAGING LINT, HOOK SCORER, RETENTION ANALYZER & SHORTS
+
+### 6.1. Packaging Lint & 21 Hook Formulas (0đ Offline)
+- Stage `package` (đã mở cho cả `--renderer remotion` và `--renderer ffmpeg` ở mode `all`) tự động chạy:
+  - `src/packaging/title_lint.py`: kiểm tra Title (`> 40` mobile / `> 60` desktop / `> 100` hard limit), `thumbnail_text` (`> max_text_words` từ `config/youtube_template.json`), và tỷ lệ trùng từ Title–Thumbnail (`> 50%`).
+  - `src/story/hook_scorer.py` + `config/hooks_vi.json`: chấm điểm `[HOOK]` theo 21 công thức tiếng Việt và mô hình Weakest-Link (`0.6 * mean + 0.4 * min`).
+  - Kết quả được gắn dạng advisory (`lint_warnings`, `title_lint`, `hook_score`) vào `youtube_metadata.json` qua `atomic_write_json`, đảm bảo chapters luôn neo tại `00:00`.
+
+### 6.2. Phân tích Audience Retention sau khi đăng (`scripts/analyze_retention.py`)
+- Tải file CSV Audience Retention từ YouTube Studio và đối chiếu trực tiếp với `output/<chapter_id>/video.srt`:
+  ```powershell
+  python scripts/analyze_retention.py --csv path/to/retention.csv --srt output/<chapter_id>/video.srt --json
+  ```
+- Báo cáo gồm `hook_leak_pct` (độ tụt 30s/10% đầu), `cliffs` (mốc giây + độ tụt + câu thoại tiếng Việt tại điểm rơi), và `slide_rate` (tốc độ tụt giữa video).
+
+### 6.3. Trích xuất ứng viên YouTube Shorts 9:16 (`src/packaging/shorts_extractor.py`)
+- Stage `package` tự động xuất metadata/EDL `output/<chapter_id>/shorts_candidates.json` (các phân đoạn `CLIMAX` / `CLIFFHANGER` từ `20s`–`58s`, không re-encode video/AAC).
