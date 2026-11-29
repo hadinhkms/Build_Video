@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "style_branch": "B_STYLIZED",
+  "offline_only": true,
+  "zero_cost": true,
+  "forbidden_tools": [
+    "Hunyuan3D-2",
+    "hunyuan3d",
+    "rodin",
+    "meshy",
+    "hyper3d"
+  ],
+  "hardware": {
+    "gpu_name": "GTX 1650",
+    "vram_gb": 4,
+    "single_gpu_job_lock": true,
+    "lock_filename": "blender_gpu.lock"
+  },
+  "render": {
+    "engine": "BLENDER_EEVEE_NEXT",
+    "allowed_engines": [
+      "BLENDER_EEVEE_NEXT",
+      "CYCLES"
+    ],
+    "cycles_device": "CUDA",
+    "cycles_fallback_device": "CPU",
+    "forbid_optix": true,
+    "resolution_x": 1920,
+    "resolution_y": 1080,
+    "fps": 24,
+    "turntable_frames": 120,
+    "use_animated_seed": false,
+    "seed": 42,
+    "eevee_samples": 32,
+    "cycles_samples": 64
+  },
+  "textures": {
+    "max_main_px": 2048,
+    "max_secondary_px": 1024
+  },
+  "paths": {
+    "characters_root": "3D_Characters",
+    "references_dir": "_references",
+    "hdri_dir": "_hdri",
+    "props_dir": "assets_props",
+    "characters_dir": "characters",
+    "renders_dir": "renders"
+  },
+  "presets": {
+    "default_hero": {
+      "name": "Minh",
+      "gender": "male",
+      "height_m": 1.72,
+      "style": "stylized",
+      "skin_tone": [0.76, 0.56, 0.44, 1.0],
+      "hair_color": [0.06, 0.04, 0.03, 1.0],
+      "outfit_color": [0.14, 0.22, 0.34, 1.0],
+      "eye_color": [0.16, 0.10, 0.06, 1.0],
+      "hair_mode": "mesh_clumped"
+    },
+    "heroine": {
+      "name": "Lan",
+      "gender": "female",
+      "height_m": 1.63,
+      "style": "stylized",
+      "skin_tone": [0.80, 0.62, 0.52, 1.0],
+      "hair_color": [0.05, 0.03, 0.03, 1.0],
+      "outfit_color": [0.46, 0.16, 0.20, 1.0],
+      "eye_color": [0.14, 0.09, 0.06, 1.0],
+      "hair_mode": "mesh_clumped"
+    }
+  }
+}

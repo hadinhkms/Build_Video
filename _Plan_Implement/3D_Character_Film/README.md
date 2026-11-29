@@ -57,3 +57,15 @@ Trước khi bắt đầu Phase 1 & Phase 2, cần chốt nhân vật theo 1 tro
 │       └── <char_name>_FINAL.blend   # Bản sạch đánh dấu Asset Library
 └── renders/              # Ảnh test lookdev và video turntable 360°
 ```
+
+---
+
+## 4. Hardware Override & Implementation Status (Gate 2)
+
+> [!IMPORTANT]
+> **Quyết định kiến trúc Wave 3 (GTX 1650 4 GB VRAM · Dual Xeon 28C/56T · 64 GB RAM · Blender 4.2.16 LTS · 0 VNĐ offline):**
+> - **Style Branch:** Chốt cứng **Hướng B — Stylized (3D Film)** (`style_branch = "B_STYLIZED"`).
+> - **Render Engine:** Mặc định **`BLENDER_EEVEE_NEXT`**; **`CYCLES`** chạy `CUDA` và tự động fallback sang `CPU` khi gặp OOM/lỗi GPU. **Cấm `OptiX`**.
+> - **0 VNĐ Offline:** Loại bỏ hoàn toàn **`Hunyuan3D-2`** và các API cloud trả phí (Rodin/Meshy/Hyper3D); dùng procedural/template assets và procedural studio world shader.
+> - **VRAM & I/O:** Texture giới hạn `<= 2048px` (nhân vật chính) và `<= 1024px` (mắt/răng/props), khóa **1 GPU render job tuần tự**, offload temp/scratch sang NVMe (`%LOCALAPPDATA%\CineStory\scratch\blender\`) qua `ScratchManager`.
+> - **Trạng thái triển khai:** Đã hoàn thiện `config/blender_3d.json`, `src/blender/`, `scripts/blender/phase0..4`, `scripts/run_3d_character_pipeline.py` và `tests/test_blender_3d_pipeline.py`.
