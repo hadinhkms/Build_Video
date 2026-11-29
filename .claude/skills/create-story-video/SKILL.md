@@ -90,3 +90,35 @@ python scripts/benchmark_e2e_report.py --inputs input/sample_chapter.txt input/c
 python -m unittest discover -s tests
 cd remotion; npm test
 ```
+
+
+---
+
+## 5. WAVE 1: CAPCUT DRAFT, OTIO, LINTER, DOCTOR & OFFLINE AI CO-PILOT
+
+### 5.1. Xuất dự án CapCut Desktop & OpenTimelineIO (.otio)
+- **Xuất thẳng CapCut Desktop Draft** (tự tìm `%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft\`, fallback về `output/<chapter_id>/capcut_draft/` nếu máy chưa cài):
+  ```powershell
+  python run_pipeline.py --renderer capcut --stage all --input input/<tên_chương>.txt
+  # Hoặc xuất kèm sau stage props/render:
+  python run_pipeline.py --stage props --export-capcut --export-otio --input input/<tên_chương>.txt
+  ```
+- **Xuất chuẩn mở OpenTimelineIO (`.otio`)** cho DaVinci Resolve / Premiere (thuần Python, giữ `Marker.1` kèm `Resolve_OTIO.Note` và `video.srt` độc lập):
+  ```powershell
+  python run_pipeline.py --stage otio --input input/<tên_chương>.txt
+  ```
+
+### 5.2. Chẩn đoán môi trường & Kiểm tra Timeline (Offline-safe)
+- **Kiểm tra toolchain local** (`python`, `ffmpeg`/`ffprobe`, `h264_nvenc`, `node`/Remotion, dung lượng ổ đĩa, CapCut draft path):
+  ```powershell
+  python run_pipeline.py doctor
+  ```
+- **Kiểm tra & tự sửa an toàn Timeline** (`src/core/timeline_linter.py`):
+  - Bắt 4 nhóm lỗi: khoảng lặng `> 1.5s` thiếu BGM/Foley, chồng lấn thoại, subtitle vượt biên/không đơn điệu, thiếu file asset.
+  - Dùng `autofix_render_props(props)` để chuẩn hóa subtitle/word timestamps mà không phá dữ liệu gốc.
+
+### 5.3. Lệnh AI Co-pilot Offline (Deterministic)
+Khi người dùng yêu cầu tinh chỉnh cục bộ trên `render_props.json` (không cần chạy lại toàn bộ pipeline hay gọi LLM trả phí):
+- *"Tăng/giảm âm lượng nhạc nền (BGM)"*: cập nhật `bgm.volume` / `bgm.ducked_volume` qua `atomic_write_json` và chạy lại `lint_render_props`.
+- *"Đổi ảnh bối cảnh cảnh X"*: cập nhật `scenes[i].visual.background_src` (kiểm tra `Path.exists()`), xuất lại CapCut/OTIO nếu cần.
+- *"Chuẩn hóa phụ đề / kiểm tra lệch nhịp"*: chạy `lint_render_props` + `autofix_render_props` rồi ghi an toàn bằng `atomic_write_json`.

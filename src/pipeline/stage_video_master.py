@@ -9,6 +9,9 @@ from typing import Any, Dict, List, Optional
 
 from src.audio.mastering import encode_without_mastering, master_loudness
 from src.core.models import RenderProps, ShotKind
+from src.core.timeline_linter import lint_render_props
+from src.export.capcut_exporter import export_capcut_draft
+from src.export.otio_exporter import export_otio_timeline
 from src.export.srt import build_srt_entries, build_srt_from_props
 from src.packaging.youtube import YouTubePackager
 from src.pipeline.context import PipelineContext
@@ -69,6 +72,9 @@ def run_stage_video(ctx: PipelineContext) -> bool:
     print(f"\n[Stage: video] 🎬 Render video bằng Renderer: '{ctx.renderer}'...")
     scratch_mgr = ctx.scratch_manager
     assert scratch_mgr is not None
+
+    if ctx.renderer == "capcut":
+        return run_stage_capcut(ctx)
 
     if ctx.renderer == "remotion":
         render_cfg = ctx.settings.get("render", {})
@@ -451,4 +457,46 @@ def run_stage_package(ctx: PipelineContext) -> bool:
     )
 
     print(f"🎉 Gói tài nguyên YouTube đã sẵn sàng tại: output/{ctx.chapter_id}/")
+    return True
+
+
+def _load_render_props_for_export(ctx: PipelineContext) -> Optional[RenderProps]:
+    props_path = ctx.chapter_dir / "render_props.json"
+    if not props_path.exists():
+        print(f"[Lỗi] Không tìm thấy {props_path}. Vui lòng chạy stage props trước.")
+        return None
+    with open(props_path, "r", encoding="utf-8") as pf:
+        return RenderProps.model_validate(json.load(pf))
+
+
+def run_stage_capcut(ctx: PipelineContext) -> bool:
+    """Xuất thư mục CapCut Desktop draft (draft_content.json & draft_info.json)."""
+    print(f"\n[Stage: capcut] ✂️ Xuất dự án CapCut Desktop cho '{ctx.chapter_id}'...")
+    props = _load_render_props_for_export(ctx)
+    if props is None:
+        return False
+
+    project_root = ctx.scratch_manager.project_root if ctx.scratch_manager else Path.cwd()
+    lint_report = lint_render_props(props, asset_roots=[project_root, project_root / "remotion" / "public", ctx.chapter_dir])
+    if lint_report.warnings_count or lint_report.errors_count:
+        print(f" -> Timeline Linter: errors={lint_report.errors_count}, warnings={lint_report.warnings_count}")
+
+    result = export_capcut_draft(props=props, project_root=project_root)
+    print(f" -> CapCut draft: {result.draft_dir} (fallback={result.is_fallback}, tracks={result.track_count})")
+    if result.missing_assets:
+        print(f" -> [Cảnh báo] Thiếu {len(result.missing_assets)} asset: {result.missing_assets[:3]}")
+    return True
+
+
+def run_stage_otio(ctx: PipelineContext) -> bool:
+    """Xuất timeline chuẩn mở OpenTimelineIO (.otio)."""
+    print(f"\n[Stage: otio] 🎞️ Xuất OpenTimelineIO (.otio) cho '{ctx.chapter_id}'...")
+    props = _load_render_props_for_export(ctx)
+    if props is None:
+        return False
+
+    project_root = ctx.scratch_manager.project_root if ctx.scratch_manager else Path.cwd()
+    otio_path = ctx.chapter_dir / f"{ctx.chapter_id}.otio"
+    result = export_otio_timeline(props=props, output_path=otio_path, asset_roots=[project_root, project_root / "remotion" / "public", ctx.chapter_dir])
+    print(f" -> OTIO file: {result.otio_path} (tracks={result.tracks}, clips={result.clips}, skipped={len(result.skipped)})")
     return True
