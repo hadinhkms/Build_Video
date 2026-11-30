@@ -2,7 +2,8 @@
 
 ## KIẾN TRÚC HYBRID, HỢP ĐỒNG DỮ LIỆU `render_props` & WALKING SKELETON REMOTION
 
-*(Mã tài liệu: PLAN_PHASE_0_REMOTION_ARCHITECTURE · rev 2 · 2026-09-25)*
+*(Mã tài liệu: PLAN_PHASE_0_REMOTION_ARCHITECTURE · rev 2 · 2026-09-25)*  
+> **Trạng thái:** ✅ Hoàn thành (đã nghiệm thu qua `tests/test_phase0_contracts.py`, `tests/test_render_props_contract.py`, `tests/test_gate0_acceptance.py` & `remotion/tests/render-props.test.ts`).
 
 > **Ghi chú sửa đổi so với rev 1**
 >
@@ -575,19 +576,19 @@ python-dotenv==1.2.2    # đọc .env cho Vbee
 
 ## 4. DANH MỤC CÔNG VIỆC THỰC HIỆN (TASK BREAKDOWN)
 
-- [ ] **Task 0.0:** Tạo `requirements.txt` (mục 3.7). Ghi yêu cầu hệ thống (ffmpeg, Node ≥ 20) vào `README.md` ở gốc repo.
-- [ ] **Task 0.1:** Khởi tạo `remotion/`: `package.json` ghim phiên bản với các gói của Phase 0 (mục 3.6), `tsconfig.json` strict, `remotion.config.ts`, `vitest.config.ts`. Chạy `npm install`. Cập nhật `.gitignore`.
-- [ ] **Task 0.2:** Viết `render-props.ts` (Zod) và model Pydantic tương ứng theo quy ước key/`null` ở mục 3.1. Tạo file mẫu đúng và bộ `fixtures/invalid/`.
-- [ ] **Task 0.3:** Viết test hợp đồng ở cả hai phía: `remotion/tests/render-props.test.ts` và `tests/test_render_props_contract.py`. Mỗi phía phải từ chối **từng** file trong `invalid/`. Viết thêm `remotion/tests/props-file.test.ts`: đọc file theo biến môi trường `RENDER_PROPS` và validate bằng Zod; **bỏ qua** khi biến không được đặt, để `npm test` vẫn chạy được trên máy chưa có đầu ra pipeline.
-- [ ] **Task 0.4:** Chép `assets/audio/shots/*` sang `tests/fixtures/sample_chapter/`, rồi chuyển đầu ra TTS sang `output/<chapterId>/audio/` (README, mục "Bố cục file theo chương"). Thêm `plan_shot_frames()`. Mở rộng `Shot` và chuyển storyboard sang model (mục 3.5). Viết phần tách hình (mục 3.4c) và exporter `src/export/remotion_props.py`. Test (chỉ đọc dữ liệu trong `tests/fixtures/`):
+- [x] **Task 0.0:** Tạo `requirements.txt` (mục 3.7). Ghi yêu cầu hệ thống (ffmpeg, Node ≥ 20) vào `README.md` ở gốc repo.
+- [x] **Task 0.1:** Khởi tạo `remotion/`: `package.json` ghim phiên bản với các gói của Phase 0 (mục 3.6), `tsconfig.json` strict, `remotion.config.ts`, `vitest.config.ts`. Chạy `npm install`. Cập nhật `.gitignore`.
+- [x] **Task 0.2:** Viết `render-props.ts` (Zod) và model Pydantic tương ứng theo quy ước key/`null` ở mục 3.1. Tạo file mẫu đúng và bộ `fixtures/invalid/`.
+- [x] **Task 0.3:** Viết test hợp đồng ở cả hai phía: `remotion/tests/render-props.test.ts` và `tests/test_render_props_contract.py`. Mỗi phía phải từ chối **từng** file trong `invalid/`. Viết thêm `remotion/tests/props-file.test.ts`: đọc file theo biến môi trường `RENDER_PROPS` và validate bằng Zod; **bỏ qua** khi biến không được đặt, để `npm test` vẫn chạy được trên máy chưa có đầu ra pipeline.
+- [x] **Task 0.4:** Chép `assets/audio/shots/*` sang `tests/fixtures/sample_chapter/`, rồi chuyển đầu ra TTS sang `output/<chapterId>/audio/` (README, mục "Bố cục file theo chương"). Thêm `plan_shot_frames()`. Mở rộng `Shot` và chuyển storyboard sang model (mục 3.5). Viết phần tách hình (mục 3.4c) và exporter `src/export/remotion_props.py`. Test (chỉ đọc dữ liệu trong `tests/fixtures/`):
   - `durationInFrames` là số nguyên và khớp `duration_frames`;
   - tách hình: dùng bản đóng băng trong `tests/fixtures/sample_chapter/`, kết quả phải khớp bảng ở mục 3.4c (cùng điểm cắt, sai số ±1 frame); tổng frame bằng cảnh gốc; `startInFileSec` của cảnh con sau bằng số frame cảnh con trước chia fps; không cụm phụ đề nào vắt qua điểm cắt; không cắt giữa từ láy;
   - đường dẫn tương đối, copy idempotent;
   - `title_card` / `end_screen` qua được schema.
-- [ ] **Task 0.5:** Sửa `story_parser.py` theo mục 3.4 và 3.4b, tạo `config/story_rules.json`, thêm `visuals.title_card_sec` / `end_screen_sec` / `split_min_duration` và khối `render` vào settings. Mỗi quy tắc có ít nhất 1 test: hook (điểm 4/2/0 như mục 3.4), title card, tỉ lệ hồi, CLIFFHANGER, không trùng cỡ cảnh liên tiếp (gồm cả HOOK và CLIFFHANGER), thứ tự ưu tiên camera, lời thoại, 7 loại thẻ bị gỡ khỏi văn bản, id cảnh theo bảng ở mục 3.4b (gồm cả lời thoại và cold-open), `[ENV]` với khóa sai phải báo lỗi, `onScreenCharacterId` trên chương mẫu khớp ví dụ ở mục 3.4b, tiêu đề và `chapterId`, end screen.
-- [ ] **Task 0.6:** Viết `index.css`, `Root.tsx` + `calculateMetadata` và skeleton `StoryComposition`: `<Series>`, `<Img>` full khung, zoom tuyến tính, `<Html5Audio>` giọng đọc, và phần hiển thị tạm cho `title_card` / `end_screen` (mục 3.5).
-- [ ] **Task 0.7:** Làm cho `run_pipeline.py --renderer remotion` chạy trọn chương mẫu với các stage `script` / `audio` / `props` / `video` / `all`, đồng thời `--renderer ffmpeg` vẫn chạy như cũ (bỏ qua cảnh không phải `story`).
-- [ ] **Task 0.8:** Chạy kiểm thử Gate 0.
+- [x] **Task 0.5:** Sửa `story_parser.py` theo mục 3.4 và 3.4b, tạo `config/story_rules.json`, thêm `visuals.title_card_sec` / `end_screen_sec` / `split_min_duration` và khối `render` vào settings. Mỗi quy tắc có ít nhất 1 test: hook (điểm 4/2/0 như mục 3.4), title card, tỉ lệ hồi, CLIFFHANGER, không trùng cỡ cảnh liên tiếp (gồm cả HOOK và CLIFFHANGER), thứ tự ưu tiên camera, lời thoại, 7 loại thẻ bị gỡ khỏi văn bản, id cảnh theo bảng ở mục 3.4b (gồm cả lời thoại và cold-open), `[ENV]` với khóa sai phải báo lỗi, `onScreenCharacterId` trên chương mẫu khớp ví dụ ở mục 3.4b, tiêu đề và `chapterId`, end screen.
+- [x] **Task 0.6:** Viết `index.css`, `Root.tsx` + `calculateMetadata` và skeleton `StoryComposition`: `<Series>`, `<Img>` full khung, zoom tuyến tính, `<Html5Audio>` giọng đọc, và phần hiển thị tạm cho `title_card` / `end_screen` (mục 3.5).
+- [x] **Task 0.7:** Làm cho `run_pipeline.py --renderer remotion` chạy trọn chương mẫu với các stage `script` / `audio` / `props` / `video` / `all`, đồng thời `--renderer ffmpeg` vẫn chạy như cũ (bỏ qua cảnh không phải `story`).
+- [x] **Task 0.8:** Chạy kiểm thử Gate 0.
 
 ---
 

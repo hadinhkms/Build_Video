@@ -3,7 +3,8 @@
 ## CHUẨN HÓA ĐỘ TIN CẬY TIMELINE, ĐỔI CHUẨN MỞ OTIO & AI AGENT CO-PILOT
 
 *(Mã tài liệu: PLAN_PHASE_6_TIMELINE_AND_OTIO · rev 1 · 2026-11-09)*  
-*(Học hỏi giải pháp độ tin cậy và chuẩn mở từ `_ref_sources/capcut-cli/`)*
+*(Học hỏi giải pháp độ tin cậy và chuẩn mở từ `_ref_sources/capcut-cli/`)*  
+> **Trạng thái:** ✅ Hoàn thành (đã nghiệm thu qua `tests/test_atomic_io.py`, `tests/test_timeline_linter.py`, `tests/test_otio_exporter.py`, `tests/test_gate6_acceptance.py` & `python -m src.core.doctor`).
 
 ---
 

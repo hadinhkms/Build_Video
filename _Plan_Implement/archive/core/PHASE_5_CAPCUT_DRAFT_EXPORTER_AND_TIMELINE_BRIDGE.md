@@ -3,7 +3,8 @@
 ## BỘ XUẤT DỰ ÁN CAPCUT DESKTOP & CẦU NỐI ĐA TRACK (CAPCUT DRAFT EXPORTER)
 
 *(Mã tài liệu: PLAN_PHASE_5_CAPCUT_EXPORTER · rev 1 · 2026-11-09)*  
-*(Tham khảo trực tiếp từ kho mã nguồn: `_ref_sources/capcut-cli/` — https://github.com/renezander030/capcut-cli.git)*
+*(Tham khảo trực tiếp từ kho mã nguồn: `_ref_sources/capcut-cli/` — https://github.com/renezander030/capcut-cli.git)*  
+> **Trạng thái:** ✅ Hoàn thành (đã nghiệm thu qua `tests/test_gate5_acceptance.py`, `src/export/capcut_exporter.py`, `src/export/capcut_locator.py`, `src/export/capcut_models.py`).
 
 ---
 

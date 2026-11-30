@@ -2,7 +2,8 @@
 
 ## RENDER ĐA TIẾN TRÌNH, MASTERING, SRT, GÓI YOUTUBE & SKILL `/create-story-video`
 
-*(Mã tài liệu: PLAN_PHASE_4_REMOTION_RENDER_AND_SKILL · rev 2 · 2026-09-25)*
+*(Mã tài liệu: PLAN_PHASE_4_REMOTION_RENDER_AND_SKILL · rev 2 · 2026-09-25)*  
+> **Trạng thái:** ✅ Hoàn thành (đã nghiệm thu qua `tests/test_srt.py`, `tests/test_youtube_packaging.py`, `tests/test_e2e_render.py`, `tests/test_gate4_acceptance.py`).
 
 > **Ghi chú sửa đổi so với rev 1**
 >
@@ -216,17 +217,17 @@ Frontmatter gồm `name` và `description`, trong `description` liệt kê các 
 
 ## 4. DANH MỤC CÔNG VIỆC THỰC HIỆN (TASK BREAKDOWN)
 
-- [ ] **Task 4.1:** Thêm `@remotion/bundler`, `@remotion/renderer` và `tsx` vào `package.json`. Viết `render.ts` và `remotion_runner.py`: tiến độ, timeout, báo lỗi rõ ràng, exit code khác 0 khi lỗi. Kiểm tra file `.prenorm.mkv` bằng ffprobe: luồng audio là `pcm_s16le`.
-- [ ] **Task 4.2:** Chạy benchmark concurrency, ghi vào settings, sinh `render_report.json`.
-- [ ] **Task 4.3:** Nối mastering và mux cho đầu ra Remotion, dùng lại `mastering.py`. Có test.
-- [ ] **Task 4.4:** Viết `srt.py` từ `captions`, tách khỏi `run_pipeline.py`, giữ nguyên test cũ và thêm test mới.
-- [ ] **Task 4.5:** Viết `youtube.py`, template và phần sinh timestamps. Test luật chapters.
-- [ ] **Task 4.6:** Xuất ảnh nền thumbnail.
-- [ ] **Task 4.7:** Thêm stage `master`, `package` và các stage gộp `prepare` / `render` / `all` theo bảng chuẩn trong README. Resume bằng `StateManager`. Có test.
-- [ ] **Task 4.8:** Viết `SKILL.md` cho Antigravity và bản sao cho Claude Code.
-- [ ] **Task 4.9:** Viết `tests/test_e2e_render.py`.
-- [ ] **Task 4.10:** Chạy chương mẫu và **ít nhất 1 chương thật** do người dùng cung cấp (ví dụ `input/chapter_02.txt`; hiện `input/` mới có chương mẫu). Chương thật nên có lời thoại và số liệu để kiểm tra phần nhận diện lời thoại và chuẩn hóa phát âm. Quyết định giữ hay bỏ renderer ffmpeg, ghi quyết định vào README.
-- [ ] **Task 4.11:** Chạy kiểm thử Gate 4.
+- [x] **Task 4.1:** Thêm `@remotion/bundler`, `@remotion/renderer` và `tsx` vào `package.json`. Viết `render.ts` và `remotion_runner.py`: tiến độ, timeout, báo lỗi rõ ràng, exit code khác 0 khi lỗi. Kiểm tra file `.prenorm.mkv` bằng ffprobe: luồng audio là `pcm_s16le`.
+- [x] **Task 4.2:** Chạy benchmark concurrency, ghi vào settings, sinh `render_report.json`.
+- [x] **Task 4.3:** Nối mastering và mux cho đầu ra Remotion, dùng lại `mastering.py`. Có test.
+- [x] **Task 4.4:** Viết `srt.py` từ `captions`, tách khỏi `run_pipeline.py`, giữ nguyên test cũ và thêm test mới.
+- [x] **Task 4.5:** Viết `youtube.py`, template và phần sinh timestamps. Test luật chapters.
+- [x] **Task 4.6:** Xuất ảnh nền thumbnail.
+- [x] **Task 4.7:** Thêm stage `master`, `package` và các stage gộp `prepare` / `render` / `all` theo bảng chuẩn trong README. Resume bằng `StateManager`. Có test.
+- [x] **Task 4.8:** Viết `SKILL.md` cho Antigravity và bản sao cho Claude Code.
+- [x] **Task 4.9:** Viết `tests/test_e2e_render.py`.
+- [x] **Task 4.10:** Chạy chương mẫu và **ít nhất 1 chương thật** do người dùng cung cấp (ví dụ `input/chapter_02.txt`; hiện `input/` mới có chương mẫu). Chương thật nên có lời thoại và số liệu để kiểm tra phần nhận diện lời thoại và chuẩn hóa phát âm. Quyết định giữ hay bỏ renderer ffmpeg, ghi quyết định vào README.
+- [x] **Task 4.11:** Chạy kiểm thử Gate 4.
 
 ---
 

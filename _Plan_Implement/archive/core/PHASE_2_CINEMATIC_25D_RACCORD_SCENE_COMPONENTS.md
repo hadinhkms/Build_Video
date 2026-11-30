@@ -2,7 +2,8 @@
 
 ## TÀI SẢN HÌNH ẢNH (THỦ CÔNG 0Đ) & BỘ SCENE COMPONENT REMOTION 3 LỚP GIỮ RACCORD
 
-*(Mã tài liệu: PLAN_PHASE_2_REMOTION_SCENE_COMPONENTS · rev 2 · 2026-09-25)*
+*(Mã tài liệu: PLAN_PHASE_2_REMOTION_SCENE_COMPONENTS · rev 2 · 2026-09-25)*  
+> **Trạng thái:** ✅ Hoàn thành (đã nghiệm thu qua `tests/test_asset_packager.py`, `tests/test_cutout.py`, `tests/test_asset_check.py`, `tests/test_gate2_acceptance.py` & `remotion/tests/`).
 
 > **Ghi chú sửa đổi so với rev 1**
 >
@@ -340,27 +341,27 @@ Mọi thẻ âm thanh dùng `<Html5Audio>` của `remotion`. Ở bản 4.0.407, 
 
 **Phần A (Python):**
 
-- [ ] **Task 2.1:** Viết `asset_packager.py` và template `README.md`. Test: prompt có đủ anchors; prompt plate có "no people".
-- [ ] **Task 2.2:** Viết `cutout.py` (rembg, cache, bỏ qua ảnh đã có alpha, ghi `base_cutout.json`), thêm `rembg[cpu]` vào `requirements.txt`. Test bằng ảnh tổng hợp nhỏ: ảnh bị cắt đáy phải cho `cut_bottom = true`. Test tự bỏ qua nếu máy chưa cài `rembg`.
-- [ ] **Task 2.3:** Viết `asset_check.py`: chuỗi fallback, cảnh báo phóng > 1,5×, báo lỗi slot có `y < 1` với ảnh `cut_bottom`, checklist, hạ cấp `over_shoulder` theo mục 3.1. Test gồm ca `medium → over_shoulder → medium` phải hạ thành `closeup`.
-- [ ] **Task 2.4:** *(Chỉ bắt đầu sau khi Task 1.8 đã merge.)* Bổ sung `environments.json` và `settings.json` theo mục 3.1b. Thêm `style`, `effects`, `grade`, `characterAnchor`, `cropRect` vào Zod, Pydantic và file mẫu. Thêm file mẫu sai `window_rain_without_region.json`. Exporter điền các trường mới.
+- [x] **Task 2.1:** Viết `asset_packager.py` và template `README.md`. Test: prompt có đủ anchors; prompt plate có "no people".
+- [x] **Task 2.2:** Viết `cutout.py` (rembg, cache, bỏ qua ảnh đã có alpha, ghi `base_cutout.json`), thêm `rembg[cpu]` vào `requirements.txt`. Test bằng ảnh tổng hợp nhỏ: ảnh bị cắt đáy phải cho `cut_bottom = true`. Test tự bỏ qua nếu máy chưa cài `rembg`.
+- [x] **Task 2.3:** Viết `asset_check.py`: chuỗi fallback, cảnh báo phóng > 1,5×, báo lỗi slot có `y < 1` với ảnh `cut_bottom`, checklist, hạ cấp `over_shoulder` theo mục 3.1. Test gồm ca `medium → over_shoulder → medium` phải hạ thành `closeup`.
+- [x] **Task 2.4:** *(Chỉ bắt đầu sau khi Task 1.8 đã merge.)* Bổ sung `environments.json` và `settings.json` theo mục 3.1b. Thêm `style`, `effects`, `grade`, `characterAnchor`, `cropRect` vào Zod, Pydantic và file mẫu. Thêm file mẫu sai `window_rain_without_region.json`. Exporter điền các trường mới.
 
 **Phần B (Remotion):**
 
-- [ ] **Task 2.5:** Thêm `@remotion/google-fonts` và `@remotion/noise` vào `package.json`, cùng phiên bản với `remotion`. Làm font, thêm token màu vào `src/index.css`.
-- [ ] **Task 2.6:** `lib/camera.ts` và test.
-- [ ] **Task 2.7:** `BackgroundPlate` và `CharacterLayer` (tĩnh), kèm parallax, grade và bóng đổ.
-- [ ] **Task 2.8:** `AtmosphericEffects` (mưa window/full/off, đèn lập lòe), `FilmGrain`, `CinematicLetterbox`.
-- [ ] **Task 2.9:** `SubtitleBox` chạy theo `captions`.
-- [ ] **Task 2.10:** `AudioLayer`, `lib/ducking.ts` và test.
-- [ ] **Task 2.11:** `TitleCard`, `EndScreen`, `StoryComposition`.
-- [ ] **Task 2.12:** Viết helper Python render ảnh still ở giữa mỗi cảnh ra `output/<chapterId>/stills/` (contact sheet để duyệt).
-- [ ] **Task 2.13:** Đo hiệu năng.
+- [x] **Task 2.5:** Thêm `@remotion/google-fonts` và `@remotion/noise` vào `package.json`, cùng phiên bản với `remotion`. Làm font, thêm token màu vào `src/index.css`.
+- [x] **Task 2.6:** `lib/camera.ts` và test.
+- [x] **Task 2.7:** `BackgroundPlate` và `CharacterLayer` (tĩnh), kèm parallax, grade và bóng đổ.
+- [x] **Task 2.8:** `AtmosphericEffects` (mưa window/full/off, đèn lập lòe), `FilmGrain`, `CinematicLetterbox`.
+- [x] **Task 2.9:** `SubtitleBox` chạy theo `captions`.
+- [x] **Task 2.10:** `AudioLayer`, `lib/ducking.ts` và test.
+- [x] **Task 2.11:** `TitleCard`, `EndScreen`, `StoryComposition`.
+- [x] **Task 2.12:** Viết helper Python render ảnh still ở giữa mỗi cảnh ra `output/<chapterId>/stills/` (contact sheet để duyệt).
+- [x] **Task 2.13:** Đo hiệu năng.
   - Mỗi lần chạy stage `video` cho cả chương, ghi `output/<chapterId>/render_report.json` tối giản: `{ "frames", "seconds", "fps_render", "concurrency", "date" }`. Phase 4 bổ sung thêm các trường.
   - Thêm tham số `--frames A-B` và `--bench <nhãn>` cho stage `video`:
     - `--frames` truyền dải frame cho Remotion (`--frames=A-B`) và ghi video ra `video.bench.mp4`;
     - `--bench` ghi báo cáo cùng định dạng vào `bench_<nhãn>.json` thay cho `render_report.json`, nên lần đo sau không ghi đè mốc của lần trước.
-- [ ] **Task 2.14:** Chạy kiểm thử Gate 2.
+- [x] **Task 2.14:** Chạy kiểm thử Gate 2.
 
 ---
 

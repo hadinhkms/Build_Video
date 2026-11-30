@@ -31,13 +31,13 @@ Trước khi bắt đầu Phase 1 & Phase 2, cần chốt nhân vật theo 1 tro
 
 ## 2. Lộ trình các Phase
 
-| Phase | Tài liệu | Mục tiêu chính | Đầu ra (Deliverable) |
-| :--- | :--- | :--- | :--- |
-| **Phase 0** | [PHASE_0_ENVIRONMENT_AND_MCP_SETUP.md](./PHASE_0_ENVIRONMENT_AND_MCP_SETUP.md) | Cài đặt Blender, MPFB2, `mcp-for-blender` và chuẩn hóa thư mục asset | Môi trường hoạt động, AI điều khiển được Blender qua MCP |
-| **Phase 1** | [PHASE_1_CONCEPT_AND_BASE_CHARACTER_MPFB2.md](./PHASE_1_CONCEPT_AND_BASE_CHARACTER_MPFB2.md) | Chốt concept 2D (Front/Side) & dựng base body/face + Rigify | File `.blend` nhân vật gốc có xương + test pose cơ bản |
-| **Phase 2** | [PHASE_2_LOOKDEV_SKIN_EYES_HAIR_AND_COSTUME.md](./PHASE_2_LOOKDEV_SKIN_EYES_HAIR_AND_COSTUME.md) | Nâng cấp shader da (SSS), mắt, tóc Hair Curves & trang phục/đạo cụ | Nhân vật có ngoại hình đạt chuẩn render phim cận cảnh |
-| **Phase 3** | [PHASE_3_RIGGING_WEIGHTS_AND_FACIAL_ACTING.md](./PHASE_3_RIGGING_WEIGHTS_AND_FACIAL_ACTING.md) | Kiểm tra bẻ khớp, sửa Weight Paint, cài biểu cảm mặt & Lip-sync | Nhân vật diễn được các tư thế cực đoan & biểu cảm thoại |
-| **Phase 4** | [PHASE_4_LIGHTING_TURNAROUND_AND_ASSET_PACKAGING.md](./PHASE_4_LIGHTING_TURNAROUND_AND_ASSET_PACKAGING.md) | Tự động hóa Lookdev studio, render Turntable 360° & đóng gói Asset | Video Turntable nghiệm thu + file `.blend` sẵn sàng vào phim |
+| Phase | Tài liệu | Mục tiêu chính | Đầu ra (Deliverable) | Trạng thái |
+| :--- | :--- | :--- | :--- | :---: |
+| **Phase 0** | [PHASE_0_ENVIRONMENT_AND_MCP_SETUP.md](./PHASE_0_ENVIRONMENT_AND_MCP_SETUP.md) | Cài đặt Blender, MPFB2, `mcp-for-blender` và chuẩn hóa thư mục asset | Môi trường hoạt động, AI điều khiển được Blender qua MCP | ✅ Scripts & Tests |
+| **Phase 1** | [PHASE_1_CONCEPT_AND_BASE_CHARACTER_MPFB2.md](./PHASE_1_CONCEPT_AND_BASE_CHARACTER_MPFB2.md) | Chốt concept 2D (Front/Side) & dựng base body/face + Rigify | File `.blend` nhân vật gốc có xương + test pose cơ bản | ✅ Scripts & Tests |
+| **Phase 2** | [PHASE_2_LOOKDEV_SKIN_EYES_HAIR_AND_COSTUME.md](./PHASE_2_LOOKDEV_SKIN_EYES_HAIR_AND_COSTUME.md) | Nâng cấp shader da (SSS), mắt, tóc Hair Curves & trang phục/đạo cụ | Nhân vật có ngoại hình đạt chuẩn render phim cận cảnh | ✅ Scripts & Tests |
+| **Phase 3** | [PHASE_3_RIGGING_WEIGHTS_AND_FACIAL_ACTING.md](./PHASE_3_RIGGING_WEIGHTS_AND_FACIAL_ACTING.md) | Kiểm tra bẻ khớp, sửa Weight Paint, cài biểu cảm mặt & Lip-sync | Nhân vật diễn được các tư thế cực đoan & biểu cảm thoại | ✅ Scripts & Tests |
+| **Phase 4** | [PHASE_4_LIGHTING_TURNAROUND_AND_ASSET_PACKAGING.md](./PHASE_4_LIGHTING_TURNAROUND_AND_ASSET_PACKAGING.md) | Tự động hóa Lookdev studio, render Turntable 360° & đóng gói Asset | Video Turntable nghiệm thu + file `.blend` sẵn sàng vào phim | ✅ Scripts & Tests |
 
 ---
 

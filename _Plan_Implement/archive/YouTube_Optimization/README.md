@@ -19,8 +19,8 @@ Hệ thống CineStory (`D:\_Short_film`) đã có pipeline tạo video 2.5D You
 
 | Phase | Tên Phase | Phạm Vi Chính | Tài Liệu Chi Tiết | Trạng Thái |
 | :---: | :--- | :--- | :--- | :---: |
-| **Phase 1** | Packaging Lint, Hook Formulas & Pipeline Wiring | `title_lint.py`, `hook_scorer.py`, `config/hooks_vi.json`, `timestamps.py` (`00:00`), bật `run_stage_package` cho `ffmpeg` | [PHASE_1_PACKAGING_LINT_AND_HOOKS.md](PHASE_1_PACKAGING_LINT_AND_HOOKS.md) | `DRAFT` |
-| **Phase 2** | Retention Analyzer & Shorts Extractor | `scripts/analyze_retention.py` (CSV + `video.srt`), `src/packaging/shorts_extractor.py` (`[CLIMAX]`/`[CLIFFHANGER]`) | [PHASE_2_RETENTION_ANALYZER_AND_SHORTS.md](PHASE_2_RETENTION_ANALYZER_AND_SHORTS.md) | `DRAFT` |
+| **Phase 1** | Packaging Lint, Hook Formulas & Pipeline Wiring | `title_lint.py`, `hook_scorer.py`, `config/hooks_vi.json`, `timestamps.py` (`00:00`), bật `run_stage_package` cho `ffmpeg` | [PHASE_1_PACKAGING_LINT_AND_HOOKS.md](PHASE_1_PACKAGING_LINT_AND_HOOKS.md) | ✅ `DONE (Wave 2)` |
+| **Phase 2** | Retention Analyzer & Shorts Extractor | `scripts/analyze_retention.py` (CSV + `video.srt`), `src/packaging/shorts_extractor.py` (`[CLIMAX]`/`[CLIFFHANGER]`) | [PHASE_2_RETENTION_ANALYZER_AND_SHORTS.md](PHASE_2_RETENTION_ANALYZER_AND_SHORTS.md) | ✅ `DONE (Wave 2)` |
 
 ## 4. TIÊU CHÍ NGHIỆM THU TỔNG THỂ
 1. Mọi video xuất từ `run_pipeline.py` (cả `remotion` lẫn `ffmpeg`) đều sinh `youtube_metadata.json` kèm cảnh báo lint Title/Thumbnail + `hook_score` và chapters hợp lệ bắt đầu từ `00:00`.

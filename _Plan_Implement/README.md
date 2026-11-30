@@ -34,26 +34,39 @@
 
 ---
 
-## 📍 HIỆN TRẠNG (2026-09-25)
+## 📍 HIỆN TRẠNG (2026-11-30)
 
-| Phase | Trạng thái | Những gì đã có ở baseline Python |
-| :---: | :---: | :--- |
-| 0 | ⬜ Chưa bắt đầu | Có Pydantic models và `StateManager`, nhưng pipeline chưa dùng `StateManager`. Chưa có `remotion/` hay `package.json`. |
-| 1 | 🟨 Đã làm 1 phần | Có Edge-TTS kèm mốc thời gian từng âm tiết (`.words.json`) và loudnorm 2 lượt. Đã có lựa chọn dịch vụ giọng đọc `--tts edge\|vbee`. Chưa có chuẩn hóa phát âm. File Foley được sinh ra nhưng **không được mix vào video**. |
-| 2 | ⬜ Chưa bắt đầu | Chỉ có Ken Burns bằng FFmpeg `zoompan`, dùng 1 ảnh cho mọi cảnh. |
-| 3 | ⬜ Chưa bắt đầu | — |
-| 4 | ⬜ Chưa bắt đầu | Có xuất SRT, mỗi câu một dòng. |
+> [!NOTE]
+> **Trạng thái tổng thể:** Toàn bộ 4 nhánh kế hoạch (Core Phase 0–6, Hardware Optimization OPT 1–4, YouTube Optimization Phase 1–2, 3D Character Film Phase 0–4) đã hoàn thành phần mã nguồn, cấu hình, skill và test tự động.
+> - **Python test suite:** `python -m unittest discover -s tests` — **276 tests PASS**.
+> - **Remotion TS test suite:** `cd remotion; npm run typecheck; npm test` — `tsc --noEmit` PASS, **7 files / 29 tests PASS**.
+> - **Baseline `--renderer ffmpeg`:** Tiếp tục được duy trì song song (đã tối ưu đa luồng + NVENC ở OPT 2 và nối `package` YouTube ở YT Phase 1).
 
-**Baseline v0 (Python + FFmpeg, branch `fix/timing-srt-loudness`).** Bản này tiếp tục chạy song song làm đường dự phòng (`--renderer ffmpeg`) cho tới khi qua Gate 4.
+| Nhánh / Phase | Trạng thái | Thành phần chính đã triển khai | Kiểm thử nghiệm thu |
+| :---: | :---: | :--- | :--- |
+| **Core Phase 0** | ✅ Hoàn thành | Hợp đồng `render_props.json` (Pydantic + Zod), dự án `remotion/`, `StoryParser`, `remotion_props.py`, `requirements.txt` | `test_phase0_contracts.py`, `test_render_props_contract.py`, `test_gate0_acceptance.py` |
+| **Core Phase 1** | ✅ Hoàn thành | Chuẩn hóa phát âm (`vi_numbers.py`, `vi_normalizer.py`), `alignment.py`, `captions.py`, `foley_planner.py`, `bgm_planner.py`, `edge_client.py` | `test_vi_normalizer.py`, `test_alignment.py`, `test_foley_planner.py`, `test_gate1_acceptance.py` |
+| **Core Phase 2** | ✅ Hoàn thành | `asset_packager.py`, `cutout.py`, `asset_check.py`, `raccord.py`, `stills_generator.py`, scene & component Remotion (`TitleCard`, `EndScreen`, `CinematicStoryScene`, `SubtitleBox`, `AudioLayer`) | `test_asset_packager.py`, `test_cutout.py`, `test_asset_check.py`, `test_gate2_acceptance.py` |
+| **Core Phase 3** | ✅ Hoàn thành | `envelope.py`, `face_rig.py`, `clip_fit.py`, `life.ts`, `FaceRigOverlay.tsx`, `HybridVideoSlot.tsx` | `test_envelope.py`, `test_face_rig.py`, `test_clip_fit.py`, `test_hybrid_packager.py`, `test_gate3_acceptance.py` |
+| **Core Phase 4** | ✅ Hoàn thành | `remotion_runner.py`, `mastering.py`, `srt.py`, `youtube.py`, `SKILL.md` (`.agents/` & `.claude/`), `test_e2e_render.py` | `test_srt.py`, `test_youtube_packaging.py`, `test_e2e_render.py`, `test_gate4_acceptance.py` |
+| **Core Phase 5** | ✅ Hoàn thành | `capcut_models.py`, `capcut_locator.py`, `capcut_exporter.py`, CLI `--stage capcut` & `--export-capcut` | `test_gate5_acceptance.py` |
+| **Core Phase 6** | ✅ Hoàn thành | `atomic_io.py`, `timeline_linter.py`, `otio_exporter.py`, `doctor.py`, CLI `--stage otio` & `--export-otio` | `test_atomic_io.py`, `test_timeline_linter.py`, `test_otio_exporter.py`, `test_gate6_acceptance.py` |
+| **Hardware OPT 1–4** | ✅ Hoàn thành | `hardware_profile.py`, `scratch_manager.py`, `encoder_probe.py`, `ffmpeg-bridge.ts` (NVENC), `asset_optimizer.py`, `render_stills.ts`, async TTS, envelope cache, NUMA `rembg`, benchmark scripts | `test_hardware_profile.py`, `test_scratch_manager.py`, `test_encoder_probe.py`, `test_opt_gate1..4_e2e.py`, `ffmpeg-bridge.test.ts`, `render-stills.test.ts` |
+| **YouTube OPT 1–2** | ✅ Hoàn thành | `title_lint.py`, `hook_scorer.py`, `config/hooks_vi.json`, `timestamps.py` (`00:00`), `ffmpeg` package wiring, `scripts/analyze_retention.py`, `shorts_extractor.py` | `test_youtube_title_lint.py`, `test_hook_scorer.py`, `test_youtube_packaging_pipeline.py`, `test_retention_analyzer.py`, `test_shorts_extractor.py` |
+| **3D Character Film 0–4** | ✅ Hoàn thành (code & scripts) | `config/blender_3d.json`, `src/blender/` (`config`, `runner`, `validator`), `scripts/blender/phase0..4`, `scripts/run_3d_character_pipeline.py` *(nghiệm thu GUI Blender chạy tay trên máy khi dựng asset thật)* | `test_blender_3d_pipeline.py` |
 
-- `run_pipeline.py` chạy 5 bước: tách cảnh → TTS → render clip Ken Burns → ghép → loudnorm.
-- Các module: `src/story_parser.py`, `src/tts_service.py`, `src/vbee_client.py`, `src/video_composer.py`, `src/audio/mastering.py`, `src/core/models.py`.
-- 32 test `unittest`, tất cả PASS (đã chạy lại ngày 2026-09-25). Gồm:
-  - 15 test thời gian, SRT, loudness (`test_pipeline_timing.py`);
-  - 14 test nhà cung cấp TTS (`test_tts_providers.py`);
-  - 3 test model và `StateManager` (`test_phase0_contracts.py`).
-- Chạy bằng `python -m unittest discover -s tests`. Máy chưa cài `pytest`.
-- Repo **chưa có `requirements.txt`**. Phase 0 sẽ tạo file này (Task 0.0).
+---
+
+## 🗂️ TỔNG QUAN 4 NHÁNH KẾ HOẠCH (PLAN TRACKS)
+
+| Nhánh | Thư mục / Tài liệu gốc | Phạm vi | Trạng thái |
+| :--- | :--- | :--- | :---: |
+| **Core Engine (P0–P6)** | [`archive/core/`](archive/core/PHASE_0_REMOTION_ARCHITECTURE_AND_SCHEMAS.md) | Kiến trúc Hybrid Python + Remotion, Audio/Foley, 2.5D Raccord, Acting/Hybrid, Mastering/YouTube/Skill, CapCut Draft, Atomic I/O + OTIO + Doctor | ✅ Hoàn thành |
+| **Hardware Optimization (OPT 1–4)** | [`archive/Hardware_Optimization/README.md`](archive/Hardware_Optimization/README.md) | NVMe scratch, bundle cache, GTX 1650 Turing NVENC bridge, tối ưu VRAM/Canvas Remotion, đa luồng Python & NUMA `rembg` | ✅ Hoàn thành |
+| **YouTube Optimization (P1–P2)** | [`archive/YouTube_Optimization/README.md`](archive/YouTube_Optimization/README.md) | Title/Thumbnail lint, 21 Hook Formulas + Weakest-Link scorer, `00:00` timestamps, Retention CSV analyzer, Shorts extractor | ✅ Hoàn thành |
+| **3D Character Film (P0–P4)** | [`archive/3D_Character_Film/README.md`](archive/3D_Character_Film/README.md) | Pipeline nhân vật 3D Stylized (`B_STYLIZED`) cho Blender 4.2 LTS + MPFB2 + Rigify trên GTX 1650 4 GB | ✅ Hoàn thành (scripts & tests) |
+
+> **Lưu trữ (`archive/`):** Toàn bộ tài liệu chi tiết các phase đã hoàn thành được gom gọn vào `_Plan_Implement/archive/` (`core/`, `Hardware_Optimization/`, `YouTube_Optimization/`, `3D_Character_Film/`), giữ lại `_Plan_Implement/README.md` làm điểm tra cứu duy nhất.
 
 ---
 
@@ -106,13 +119,13 @@ flowchart TD
 
 | Phase | Kế hoạch chi tiết | Trọng tâm | Phụ thuộc | Gate chính |
 | :---: | :--- | :--- | :---: | :--- |
-| 0️⃣ | [`PHASE_0_REMOTION_ARCHITECTURE_AND_SCHEMAS.md`](PHASE_0_REMOTION_ARCHITECTURE_AND_SCHEMAS.md) | Hợp đồng `render_props`, dự án `remotion/`, exporter. Sửa Script Orchestrator theo RULES. Có "walking skeleton": render được video Remotion đầu tiên. | — | Video Remotion tối giản, thời lượng khớp ±1 frame |
-| 1️⃣ | [`PHASE_1_PHONETIC_AUDIO_AND_FOLEY_SOUNDSCAPE.md`](PHASE_1_PHONETIC_AUDIO_AND_FOLEY_SOUNDSCAPE.md) | Chuẩn hóa phát âm, căn mốc từ, đa giọng, khoảng lặng kịch tính, kế hoạch Foley/BGM, cache TTS | 0 | Không sót chữ số. Foley đúng mốc. Phụ đề theo văn bản gốc. |
-| 2️⃣ | [`PHASE_2_CINEMATIC_25D_RACCORD_SCENE_COMPONENTS.md`](PHASE_2_CINEMATIC_25D_RACCORD_SCENE_COMPONENTS.md) | **2A:** tài sản ảnh thủ công + tách nền. **2B:** component 3 lớp, camera, phụ đề, TitleCard, mix âm thanh. | 0 (2A chạy song song với P1) | Ảnh still đúng. Font tiếng Việt đúng. Render tất định. |
-| 3️⃣ | [`PHASE_3_AUDIO_REACTIVE_ACTING_AND_HYBRID_SLOTS.md`](PHASE_3_AUDIO_REACTIVE_ACTING_AND_HYBRID_SLOTS.md) | Thở, chớp mắt, miệng dựa trên ảnh biến thể. Khe cắm Hybrid cho clip Kling/Hedra. | 1, 2 | Test hàm thuần, still ở khung chớp mắt, thử thả clip mẫu |
-| 4️⃣ | [`PHASE_4_REMOTION_RENDER_PACKAGING_AND_ANTIGRAVITY_SKILL.md`](PHASE_4_REMOTION_RENDER_PACKAGING_AND_ANTIGRAVITY_SKILL.md) | Render đa tiến trình theo benchmark, mastering, SRT, gói YouTube, skill, test E2E | 1, 2, 3 | E2E tự động: thời lượng, loudness, SRT, thời gian render |
-| 5️⃣ | [`PHASE_5_CAPCUT_DRAFT_EXPORTER_AND_TIMELINE_BRIDGE.md`](PHASE_5_CAPCUT_DRAFT_EXPORTER_AND_TIMELINE_BRIDGE.md) | Bộ xuất dự án CapCut/JianYing Desktop đa track (plates, voice, foley, bgm, text subtitles), microsecond math | 0, 1, 4 | Mở draft hợp lệ trên CapCut Desktop, thời lượng khớp microsecond |
-| 6️⃣ | [`PHASE_6_TIMELINE_RELIABILITY_OTIO_AND_AI_COPILOT.md`](PHASE_6_TIMELINE_RELIABILITY_OTIO_AND_AI_COPILOT.md) | Ghi file an toàn nguyên tử (.bak), Linter quét lỗi timeline, chuẩn mở OpenTimelineIO (OTIO), lệnh `doctor` | 4, 5 | Linter bắt 100% lỗi giả lập, khôi phục sau sự cố, file .otio hợp lệ |
+| 0️⃣ | [`PHASE_0_REMOTION_ARCHITECTURE_AND_SCHEMAS.md`](archive/core/PHASE_0_REMOTION_ARCHITECTURE_AND_SCHEMAS.md) | Hợp đồng `render_props`, dự án `remotion/`, exporter. Sửa Script Orchestrator theo RULES. Có "walking skeleton": render được video Remotion đầu tiên. | — | Video Remotion tối giản, thời lượng khớp ±1 frame |
+| 1️⃣ | [`PHASE_1_PHONETIC_AUDIO_AND_FOLEY_SOUNDSCAPE.md`](archive/core/PHASE_1_PHONETIC_AUDIO_AND_FOLEY_SOUNDSCAPE.md) | Chuẩn hóa phát âm, căn mốc từ, đa giọng, khoảng lặng kịch tính, kế hoạch Foley/BGM, cache TTS | 0 | Không sót chữ số. Foley đúng mốc. Phụ đề theo văn bản gốc. |
+| 2️⃣ | [`PHASE_2_CINEMATIC_25D_RACCORD_SCENE_COMPONENTS.md`](archive/core/PHASE_2_CINEMATIC_25D_RACCORD_SCENE_COMPONENTS.md) | **2A:** tài sản ảnh thủ công + tách nền. **2B:** component 3 lớp, camera, phụ đề, TitleCard, mix âm thanh. | 0 (2A chạy song song với P1) | Ảnh still đúng. Font tiếng Việt đúng. Render tất định. |
+| 3️⃣ | [`PHASE_3_AUDIO_REACTIVE_ACTING_AND_HYBRID_SLOTS.md`](archive/core/PHASE_3_AUDIO_REACTIVE_ACTING_AND_HYBRID_SLOTS.md) | Thở, chớp mắt, miệng dựa trên ảnh biến thể. Khe cắm Hybrid cho clip Kling/Hedra. | 1, 2 | Test hàm thuần, still ở khung chớp mắt, thử thả clip mẫu |
+| 4️⃣ | [`PHASE_4_REMOTION_RENDER_PACKAGING_AND_ANTIGRAVITY_SKILL.md`](archive/core/PHASE_4_REMOTION_RENDER_PACKAGING_AND_ANTIGRAVITY_SKILL.md) | Render đa tiến trình theo benchmark, mastering, SRT, gói YouTube, skill, test E2E | 1, 2, 3 | E2E tự động: thời lượng, loudness, SRT, thời gian render |
+| 5️⃣ | [`PHASE_5_CAPCUT_DRAFT_EXPORTER_AND_TIMELINE_BRIDGE.md`](archive/core/PHASE_5_CAPCUT_DRAFT_EXPORTER_AND_TIMELINE_BRIDGE.md) | Bộ xuất dự án CapCut/JianYing Desktop đa track (plates, voice, foley, bgm, text subtitles), microsecond math | 0, 1, 4 | Mở draft hợp lệ trên CapCut Desktop, thời lượng khớp microsecond |
+| 6️⃣ | [`PHASE_6_TIMELINE_RELIABILITY_OTIO_AND_AI_COPILOT.md`](archive/core/PHASE_6_TIMELINE_RELIABILITY_OTIO_AND_AI_COPILOT.md) | Ghi file an toàn nguyên tử (.bak), Linter quét lỗi timeline, chuẩn mở OpenTimelineIO (OTIO), lệnh `doctor` | 4, 5 | Linter bắt 100% lỗi giả lập, khôi phục sau sự cố, file .otio hợp lệ |
 
 **Thứ tự đề xuất:** P0 → (P1 ∥ P2A) → P2B → P3 → P4.
 
@@ -135,8 +148,10 @@ flowchart TD
 | `props` | đơn | Xuất `render_props.json` + copy tài sản vào `remotion/public/chapters/<chapterId>/` | P0 |
 | `video` | đơn | Render Remotion. P0 dùng CLI; P4 dùng Node API, xuất `video.prenorm.mkv` (PCM) | P0 |
 | `master` | đơn | Loudnorm 2 lượt + mux MP4, AAC 1 lần | P4 |
-| `package` | đơn | SRT, `youtube_metadata.json`, `thumbnail_base.png`, hoàn thiện `render_report.json` | P4 |
-| `capcut` | đơn | Xuất thư mục dự án CapCut/JianYing (`draft_content.json`, `draft_info.json`) mở trực tiếp trên CapCut Desktop | P5 |
+| `package` | đơn | SRT, `youtube_metadata.json`, `thumbnail_base.png`, hoàn thiện `render_report.json` (hỗ trợ cả `remotion` và `ffmpeg`) | P4 (YT P1) |
+| `stills` | đơn | Render hàng loạt ảnh still (`render_stills.ts`) trong 1 phiên Chromium để kiểm tra khung hình | P2 / OPT 3 |
+| `capcut` | đơn | Xuất thư mục dự án CapCut/JianYing (`draft_content.json`, `draft_info.json`) mở trực tiếp trên CapCut Desktop (hoặc kèm `--export-capcut`) | P5 |
+| `otio` | đơn | Xuất timeline chuẩn mở OpenTimelineIO (`.otio`) và chạy linter kiểm tra timeline (hoặc kèm `--export-otio`) | P6 |
 | `prepare` | gộp | `script` → `audio` → `assets` → `props`, rồi dừng chờ người dùng tạo ảnh | P4 |
 | `render` | gộp | **`assets`** → `props` → `video` → `master` → `package`. Phải chạy lại `assets` để nhận ảnh người dùng vừa thêm sau `prepare` (tách nền, chọn lại `visual.mode`). | P4 |
 | `all` | gộp | Mọi stage đơn đã có, theo thứ tự trong bảng. P0: `script` → `audio` → `props` → `video`. Từ P2 có thêm `assets` trước `props`. | P0 |
@@ -217,6 +232,7 @@ Rút ra từ baseline v0 và các test hiện có (`tests/test_pipeline_timing.p
 ## ✅ LỆNH KIỂM THỬ CHUNG
 
 ```powershell
-python -m unittest discover -s tests          # Python: baseline + các phase mới
-cd remotion; npm run typecheck; npm test      # TypeScript: có từ Phase 0
+python -m unittest discover -s tests          # Python: toàn bộ 276 test (hoặc python -m pytest -q)
+cd remotion; npm run typecheck; npm test      # TypeScript: typecheck + 29 test (Vitest)
+python -m src.core.doctor                     # Chẩn đoán môi trường (FFmpeg, Node, Remotion, CapCut, Blender)
 ```

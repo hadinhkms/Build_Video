@@ -2,7 +2,8 @@
 
 ## DIỄN XUẤT 2.5D TỪ ẢNH BIẾN THỂ & KHE CẮM HYBRID VIDEO
 
-*(Mã tài liệu: PLAN_PHASE_3_AUDIO_REACTIVE_ACTING · rev 2 · 2026-09-25)*
+*(Mã tài liệu: PLAN_PHASE_3_AUDIO_REACTIVE_ACTING · rev 2 · 2026-09-25)*  
+> **Trạng thái:** ✅ Hoàn thành (đã nghiệm thu qua `tests/test_envelope.py`, `tests/test_face_rig.py`, `tests/test_clip_fit.py`, `tests/test_hybrid_packager.py`, `tests/test_gate3_acceptance.py` & `remotion/tests/life.test.ts`).
 
 > **Ghi chú sửa đổi so với rev 1**
 >
@@ -226,14 +227,14 @@ export const HybridVideoSlot: React.FC<{ scene: Scene }> = ({ scene }) => {
 
 ## 4. DANH MỤC CÔNG VIỆC THỰC HIỆN (TASK BREAKDOWN)
 
-- [ ] **Task 3.1:** Viết `lib/life.ts` và test: khoảng cách giữa 2 lần chớp trong 2,5–5 s; mỗi lần chớp 80–200 ms; biên độ thở ≤ 0,8 %; cùng seed thì cùng kết quả.
-- [ ] **Task 3.2:** Viết `face_rig.py`, thêm `opencv-python-headless` và `scikit-image` vào `requirements.txt`. Test bằng ảnh tổng hợp: chỉ vùng mắt thay đổi → rig đúng; biến thể bị vẽ lại toàn ảnh → bị từ chối.
-- [ ] **Task 3.3:** Cập nhật `CharacterLayer`: thở, patch chớp mắt, chuyển động đầu.
-- [ ] **Task 3.4:** Viết `envelope.py` và test: sóng có đoạn im lặng thì envelope bằng 0 ở đoạn đó; độ dài luôn bằng `durationInFrames` (có đệm số 0); hai cảnh con của cùng một câu ghép lại bằng envelope của cả câu. Thêm patch miệng.
-- [ ] **Task 3.5:** Cài quy tắc "ai được cử động miệng", có test trên props của chương mẫu: 0 cảnh có envelope.
-- [ ] **Task 3.6:** Hybrid: mở rộng schema ở cả hai phía cùng file mẫu, viết `clip_fit.py` (test đủ 4 trường hợp trong bảng), cập nhật exporter, viết `HybridVideoSlot`.
-- [ ] **Task 3.7:** Xuất gói hybrid cho từng cảnh.
-- [ ] **Task 3.8:** Chạy kiểm thử Gate 3.
+- [x] **Task 3.1:** Viết `lib/life.ts` và test: khoảng cách giữa 2 lần chớp trong 2,5–5 s; mỗi lần chớp 80–200 ms; biên độ thở ≤ 0,8 %; cùng seed thì cùng kết quả.
+- [x] **Task 3.2:** Viết `face_rig.py`, thêm `opencv-python-headless` và `scikit-image` vào `requirements.txt`. Test bằng ảnh tổng hợp: chỉ vùng mắt thay đổi → rig đúng; biến thể bị vẽ lại toàn ảnh → bị từ chối.
+- [x] **Task 3.3:** Cập nhật `CharacterLayer`: thở, patch chớp mắt, chuyển động đầu.
+- [x] **Task 3.4:** Viết `envelope.py` và test: sóng có đoạn im lặng thì envelope bằng 0 ở đoạn đó; độ dài luôn bằng `durationInFrames` (có đệm số 0); hai cảnh con của cùng một câu ghép lại bằng envelope của cả câu. Thêm patch miệng.
+- [x] **Task 3.5:** Cài quy tắc "ai được cử động miệng", có test trên props của chương mẫu: 0 cảnh có envelope.
+- [x] **Task 3.6:** Hybrid: mở rộng schema ở cả hai phía cùng file mẫu, viết `clip_fit.py` (test đủ 4 trường hợp trong bảng), cập nhật exporter, viết `HybridVideoSlot`.
+- [x] **Task 3.7:** Xuất gói hybrid cho từng cảnh.
+- [x] **Task 3.8:** Chạy kiểm thử Gate 3.
 
 ---
 

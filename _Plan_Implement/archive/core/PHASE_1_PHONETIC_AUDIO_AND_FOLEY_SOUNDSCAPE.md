@@ -2,7 +2,8 @@
 
 ## ÂM THANH ĐIỆN ẢNH: CHUẨN HÓA PHÁT ÂM, ĐA GIỌNG, CĂN MỐC TỪ & FOLEY 3 TẦNG
 
-*(Mã tài liệu: PLAN_PHASE_1_AUDIO_AND_FOLEY · rev 2 · 2026-09-25)*
+*(Mã tài liệu: PLAN_PHASE_1_AUDIO_AND_FOLEY · rev 2 · 2026-09-25)*  
+> **Trạng thái:** ✅ Hoàn thành (đã nghiệm thu qua `tests/test_vi_normalizer.py`, `tests/test_alignment.py`, `tests/test_foley_planner.py`, `tests/test_gate1_acceptance.py`).
 
 > **Ghi chú sửa đổi so với rev 1**
 >
@@ -258,18 +259,18 @@ d:\_Short_film\
 
 ## 4. DANH MỤC CÔNG VIỆC THỰC HIỆN (TASK BREAKDOWN)
 
-- [ ] **Task 1.0:** Chuyển 4 file Foley tổng hợp vào `foley/<nhóm>/`, sửa `stock_foley_generator.py` và sinh placeholder `door`, `footsteps` (mục 3.7).
-- [ ] **Task 1.1:** Viết `vi_numbers.py` và test.
-- [ ] **Task 1.2:** Viết `vi_normalizer.py`, `pronunciations.json` và bộ test ≥ 40 ca.
-- [ ] **Task 1.3:** Sửa TTS: giọng theo speaker, pitch, tốc độ theo hồi, cache, retry, raise lỗi thay cho fallback 5,0 s.
-- [ ] **Task 1.4:** Làm khoảng lặng kịch tính: tách câu tại `...`, ghép với khoảng im lặng, dời mốc từ. Viết test.
-- [ ] **Task 1.5:** Viết `alignment.py` và phần tạo captions. Test gồm cả các file `.words.json` thật đã đóng băng trong `tests/fixtures/sample_chapter/`. Không đọc `output/…/audio/`, vì tốc độ theo hồi và khoảng lặng của Phase 1 sẽ làm thay đổi các file đó.
-- [ ] **Task 1.6:** Viết `foley_planner.py` và `foley_rules.json`. Test trên chương mẫu: sấm ở "tia chớp", **không** có sấm ở "chớp mắt", mưa phủ liên tục, chọn file ổn định giữa 2 tiến trình khác nhau, mốc SFX ≥ 0.
-- [ ] **Task 1.7:** Chọn BGM, tính ducking và điểm cắt nhạc ở CLIFFHANGER.
-- [ ] **Task 1.8:** Cập nhật exporter để điền `voiceText`, `words`, `captions`, `sfx`, `ambience`, `bgm` vào `render_props`. Cập nhật file mẫu và 2 test hợp đồng. **Merge task này trước Task 2.4** (Phase 2A cũng sửa schema, exporter và file mẫu).
-- [ ] **Task 1.9:** Thay SFX/BGM tạm bằng file có giấy phép, viết `LICENSES.md`. Người dùng chọn file; phần code chỉ cần đúng cấu trúc thư mục.
-- [ ] **Task 1.10:** *(Tùy chọn)* Mix Foley vào renderer ffmpeg bằng bản port của `mixSfxOntoVoice`.
-- [ ] **Task 1.11:** Chạy kiểm thử Gate 1.
+- [x] **Task 1.0:** Chuyển 4 file Foley tổng hợp vào `foley/<nhóm>/`, sửa `stock_foley_generator.py` và sinh placeholder `door`, `footsteps` (mục 3.7).
+- [x] **Task 1.1:** Viết `vi_numbers.py` và test.
+- [x] **Task 1.2:** Viết `vi_normalizer.py`, `pronunciations.json` và bộ test ≥ 40 ca.
+- [x] **Task 1.3:** Sửa TTS: giọng theo speaker, pitch, tốc độ theo hồi, cache, retry, raise lỗi thay cho fallback 5,0 s.
+- [x] **Task 1.4:** Làm khoảng lặng kịch tính: tách câu tại `...`, ghép với khoảng im lặng, dời mốc từ. Viết test.
+- [x] **Task 1.5:** Viết `alignment.py` và phần tạo captions. Test gồm cả các file `.words.json` thật đã đóng băng trong `tests/fixtures/sample_chapter/`. Không đọc `output/…/audio/`, vì tốc độ theo hồi và khoảng lặng của Phase 1 sẽ làm thay đổi các file đó.
+- [x] **Task 1.6:** Viết `foley_planner.py` và `foley_rules.json`. Test trên chương mẫu: sấm ở "tia chớp", **không** có sấm ở "chớp mắt", mưa phủ liên tục, chọn file ổn định giữa 2 tiến trình khác nhau, mốc SFX ≥ 0.
+- [x] **Task 1.7:** Chọn BGM, tính ducking và điểm cắt nhạc ở CLIFFHANGER.
+- [x] **Task 1.8:** Cập nhật exporter để điền `voiceText`, `words`, `captions`, `sfx`, `ambience`, `bgm` vào `render_props`. Cập nhật file mẫu và 2 test hợp đồng. **Merge task này trước Task 2.4** (Phase 2A cũng sửa schema, exporter và file mẫu).
+- [x] **Task 1.9:** Thay SFX/BGM tạm bằng file có giấy phép, viết `LICENSES.md`. Người dùng chọn file; phần code chỉ cần đúng cấu trúc thư mục.
+- [x] **Task 1.10:** *(Tùy chọn)* Mix Foley vào renderer ffmpeg bằng bản port của `mixSfxOntoVoice`.
+- [x] **Task 1.11:** Chạy kiểm thử Gate 1.
 
 ---
 

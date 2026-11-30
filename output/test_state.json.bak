@@ -1,0 +1,35 @@
+{
+  "chapter_id": "chap_test",
+  "title": "Chương truyện điện ảnh",
+  "shots": [
+    {
+      "shot_id": "shot_00_hook",
+      "kind": "story",
+      "narrative_act": "HOOK",
+      "voiceover": "Câu thoại mở đầu bí ẩn",
+      "voice_text": "",
+      "raw_text": "",
+      "speaker": "narrator",
+      "is_dialogue": false,
+      "on_screen_character_id": null,
+      "character_id": "nhan_vat_chinh",
+      "environment_id": "phong_khach_dem_mua",
+      "shot_type": "medium shot",
+      "shot_prompt": "",
+      "action": "looking shocked",
+      "camera_motion": "zoom_in",
+      "sfx_cue": "",
+      "prompt": "",
+      "duration": 5.0,
+      "duration_frames": 120,
+      "audio_start_in_file_sec": 0.0,
+      "parent_id": null,
+      "audio_file": null,
+      "words_file": null,
+      "image_file": null,
+      "video_clip_file": null,
+      "status": "PENDING"
+    }
+  ],
+  "total_duration": 5.0
+}
