@@ -1,0 +1,60 @@
+{
+  "_meta": {
+    "schema_version": 1,
+    "license": "MIT",
+    "source_attribution": "Nuclear-Marmalade/ux-psychology-skill (MIT License)",
+    "copyright": "Copyright (c) Nuclear-Marmalade (ux-psychology-skill, MIT). Clean-room thresholds and Vietnamese pacing heuristics authored for CineStory 2.5D.",
+    "policy": "Zero-LLM deterministic rules; stdlib + Pydantic/Zod only."
+  },
+  "peak_end": {
+    "peak_window_start_ratio": 0.60,
+    "peak_window_end_ratio": 0.90,
+    "min_peak_intensity": 3.0,
+    "ending_tail_shots": 2,
+    "min_ending_resonance": 2.0,
+    "act_intensity_weights": {
+      "HOOK": 2.0,
+      "SETUP": 0.5,
+      "RISING": 1.5,
+      "CLIMAX": 3.5,
+      "CLIFFHANGER": 3.0
+    },
+    "intense_camera_motions": ["rapid_zoom_in", "zoom_in"],
+    "intense_shot_types": ["closeup", "extreme_closeup"],
+    "emotional_keywords": [
+      "kinh hoàng", "bất ngờ", "bí mật", "sự thật", "phản bội",
+      "đau đớn", "chết", "máu", "nước mắt", "run rẩy",
+      "lặng người", "sụp đổ"
+    ]
+  },
+  "zeigarnik": {
+    "long_video_threshold_sec": 60.0,
+    "hook_window_end_ratio": 0.15,
+    "mid_window_start_ratio": 0.35,
+    "mid_window_end_ratio": 0.70,
+    "max_unresolved_loops_bait": 4,
+    "open_loop_keywords": [
+      "tại sao", "vì sao", "bí mật", "ai đã", "điều gì",
+      "chưa từng", "không ai biết", "ẩn giấu", "manh mối",
+      "nghi ngờ", "bất ngờ", "nhưng rồi", "chuyện gì", "liệu"
+    ],
+    "resolution_keywords": [
+      "hóa ra", "cuối cùng", "sự thật là", "đã rõ", "lời giải",
+      "kết cục", "bộ mặt thật", "thú nhận", "đã hiểu",
+      "nguyên nhân", "chính là", "kết thúc", "giải mã"
+    ]
+  },
+  "attention_reset": {
+    "max_stagnant_sec": 15.0
+  },
+  "cognitive_load": {
+    "max_subtitle_cps": 18.0,
+    "max_words_per_cluster": 7,
+    "split_min_duration_sec": 2.5,
+    "hyper_cut_tolerance_sec": 0.2,
+    "hyper_cut_consecutive_shots": 4
+  },
+  "reporting": {
+    "include_pacing_summary_in_render_props": true
+  }
+}
