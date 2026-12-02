@@ -34,12 +34,12 @@
 
 ---
 
-## 📍 HIỆN TRẠNG (2026-11-30)
+## 📍 HIỆN TRẠNG (2026-12-03)
 
 > [!NOTE]
-> **Trạng thái tổng thể:** Toàn bộ 4 nhánh kế hoạch (Core Phase 0–6, Hardware Optimization OPT 1–4, YouTube Optimization Phase 1–2, 3D Character Film Phase 0–4) đã hoàn thành phần mã nguồn, cấu hình, skill và test tự động.
-> - **Python test suite:** `python -m unittest discover -s tests` — **276 tests PASS**.
-> - **Remotion TS test suite:** `cd remotion; npm run typecheck; npm test` — `tsc --noEmit` PASS, **7 files / 29 tests PASS**.
+> **Trạng thái tổng thể:** Toàn bộ 5 nhánh kế hoạch (Core Phase 0–6, Hardware Optimization OPT 1–4, YouTube Optimization Phase 1–2, 3D Character Film Phase 0–4, Behavioral Pacing Phase 1–3) đã hoàn thành phần mã nguồn, cấu hình, skill và test tự động.
+> - **Python test suite:** `python -m pytest -q` — **294 passed, 1 skipped** (bao gồm 12 unit/contract tests mới của Behavioral Pacing).
+> - **Remotion TS test suite:** `cd remotion; npm run typecheck; npm test` — `tsc --noEmit` PASS, **8 files / 32 tests PASS**.
 > - **Baseline `--renderer ffmpeg`:** Tiếp tục được duy trì song song (đã tối ưu đa luồng + NVENC ở OPT 2 và nối `package` YouTube ở YT Phase 1).
 
 | Nhánh / Phase | Trạng thái | Thành phần chính đã triển khai | Kiểm thử nghiệm thu |
@@ -54,10 +54,11 @@
 | **Hardware OPT 1–4** | ✅ Hoàn thành | `hardware_profile.py`, `scratch_manager.py`, `encoder_probe.py`, `ffmpeg-bridge.ts` (NVENC), `asset_optimizer.py`, `render_stills.ts`, async TTS, envelope cache, NUMA `rembg`, benchmark scripts | `test_hardware_profile.py`, `test_scratch_manager.py`, `test_encoder_probe.py`, `test_opt_gate1..4_e2e.py`, `ffmpeg-bridge.test.ts`, `render-stills.test.ts` |
 | **YouTube OPT 1–2** | ✅ Hoàn thành | `title_lint.py`, `hook_scorer.py`, `config/hooks_vi.json`, `timestamps.py` (`00:00`), `ffmpeg` package wiring, `scripts/analyze_retention.py`, `shorts_extractor.py` | `test_youtube_title_lint.py`, `test_hook_scorer.py`, `test_youtube_packaging_pipeline.py`, `test_retention_analyzer.py`, `test_shorts_extractor.py` |
 | **3D Character Film 0–4** | ✅ Hoàn thành (code & scripts) | `config/blender_3d.json`, `src/blender/` (`config`, `runner`, `validator`), `scripts/blender/phase0..4`, `scripts/run_3d_character_pipeline.py` *(nghiệm thu GUI Blender chạy tay trên máy khi dựng asset thật)* | `test_blender_3d_pipeline.py` |
+| **Behavioral Pacing 1–3** | ✅ Hoàn thành (`f01b60e`) | `config/behavioral_pacing_rules.json` (MIT), `behavioral_pacing_analyzer.py`, `cognitive_load_guard.py`, `pacing_linter.py`, `pacing_report_writer.py`, `PacingSummary` (`D4` Pydantic ↔ Zod `pacing-meta.ts`) | `test_behavioral_pacing_analyzer.py`, `test_cognitive_load_and_pacing_linter.py`, `test_pacing_contract_parity.py`, `pacing-meta.test.ts` |
 
 ---
 
-## 🗂️ TỔNG QUAN 4 NHÁNH KẾ HOẠCH (PLAN TRACKS)
+## 🗂️ TỔNG QUAN 5 NHÁNH KẾ HOẠCH (PLAN TRACKS)
 
 | Nhánh | Thư mục / Tài liệu gốc | Phạm vi | Trạng thái |
 | :--- | :--- | :--- | :---: |
@@ -65,8 +66,9 @@
 | **Hardware Optimization (OPT 1–4)** | [`archive/Hardware_Optimization/README.md`](archive/Hardware_Optimization/README.md) | NVMe scratch, bundle cache, GTX 1650 Turing NVENC bridge, tối ưu VRAM/Canvas Remotion, đa luồng Python & NUMA `rembg` | ✅ Hoàn thành |
 | **YouTube Optimization (P1–P2)** | [`archive/YouTube_Optimization/README.md`](archive/YouTube_Optimization/README.md) | Title/Thumbnail lint, 21 Hook Formulas + Weakest-Link scorer, `00:00` timestamps, Retention CSV analyzer, Shorts extractor | ✅ Hoàn thành |
 | **3D Character Film (P0–P4)** | [`archive/3D_Character_Film/README.md`](archive/3D_Character_Film/README.md) | Pipeline nhân vật 3D Stylized (`B_STYLIZED`) cho Blender 4.2 LTS + MPFB2 + Rigify trên GTX 1650 4 GB | ✅ Hoàn thành (scripts & tests) |
+| **Behavioral Pacing (`PLAN-SHORTFILM-BEHAVIORAL-PACING-2026-12`, P1–P3)** | [`archive/behavioral-pacing/plan-overview.md`](archive/behavioral-pacing/plan-overview.md) | Deterministic timeline analyzer (`RES-49`, `$0`/0-LLM): Peak-End Rule, Zeigarnik Open Loops, Attention Reset, Subtitle Cognitive Load Guard & D4 Pydantic↔Zod parity (`8c5d7c2..f01b60e`) | ✅ Hoàn thành (Gate 4.5 `ACCEPTED`) |
 
-> **Lưu trữ (`archive/`):** Toàn bộ tài liệu chi tiết các phase đã hoàn thành được gom gọn vào `_Plan_Implement/archive/` (`core/`, `Hardware_Optimization/`, `YouTube_Optimization/`, `3D_Character_Film/`), giữ lại `_Plan_Implement/README.md` làm điểm tra cứu duy nhất.
+> **Lưu trữ (`archive/`):** Toàn bộ tài liệu chi tiết các phase đã hoàn thành được gom gọn vào `_Plan_Implement/archive/` (`core/`, `Hardware_Optimization/`, `YouTube_Optimization/`, `3D_Character_Film/`, `behavioral-pacing/`), giữ lại `_Plan_Implement/README.md` làm điểm tra cứu duy nhất.
 
 ---
 
@@ -166,7 +168,8 @@ Mọi file sinh ra trong lúc chạy đều nằm trong thư mục riêng của 
 output/<chapterId>/
 ├── storyboard.json          # nguồn trạng thái duy nhất: stage script tạo, các stage sau cập nhật; StateManager đọc/ghi file này (có trạng thái từng cảnh)
 ├── audio/                   # <shot_id>.mp3|.wav + .words.json + .meta.json (cache TTS)
-├── render_props.json        # stage props
+├── render_props.json        # stage props (hỗ trợ optional pacingSummary theo D4)
+├── pacing_report.json       # stage props (sidecar báo cáo Peak-End, Zeigarnik, Attention Reset, CPS)
 ├── stills/                  # contact sheet (P2), ảnh kiểm tra chớp mắt (P3)
 ├── render_report.json       # báo cáo lần render cả chương gần nhất (P2 tối giản, P4 bổ sung)
 ├── bench_<nhãn>.json        # đo hiệu năng trên một dải frame, không bị lần render sau ghi đè (vd bench_p2, bench_p3)
@@ -232,7 +235,7 @@ Rút ra từ baseline v0 và các test hiện có (`tests/test_pipeline_timing.p
 ## ✅ LỆNH KIỂM THỬ CHUNG
 
 ```powershell
-python -m unittest discover -s tests          # Python: toàn bộ 276 test (hoặc python -m pytest -q)
-cd remotion; npm run typecheck; npm test      # TypeScript: typecheck + 29 test (Vitest)
+python -m pytest -q                           # Python: toàn bộ 294+ test (hoặc python -m unittest discover -s tests)
+cd remotion; npm run typecheck; npm test      # TypeScript: typecheck + 32 test (Vitest)
 python -m src.core.doctor                     # Chẩn đoán môi trường (FFmpeg, Node, Remotion, CapCut, Blender)
 ```
