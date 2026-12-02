@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { PacingSummarySchema } from "./pacing-meta";
 
 const Sec = z.number().nonnegative();
 const Frac = z.number().min(0).max(1);
@@ -177,6 +178,7 @@ export const RenderPropsSchema = z.object({
   ambience: z.array(AmbienceSchema),
   bgm: BgmSchema.nullable(),
   style: StyleSchema,
+  pacingSummary: PacingSummarySchema.nullish(),
 }).strict();
 
 export type Rect = z.infer<typeof RectSchema>;

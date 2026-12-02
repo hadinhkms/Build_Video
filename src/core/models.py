@@ -15,6 +15,7 @@ from src.core.contracts import (
     Effects,
     FaceRig,
     Grade,
+    PacingSummary,
     Rect,
     RenderProps,
     Scene,
@@ -57,6 +58,7 @@ __all__ = [
     "Scene",
     "Ambience",
     "Bgm",
+    "PacingSummary",
     "RenderProps",
     # Entities
     "NarrativeAct",

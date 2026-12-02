@@ -15,6 +15,7 @@ from src.core.models import (
     Style,
 )
 from src.export.crop_utils import calculate_crop_rect, copy_file_if_different, get_media_duration
+from src.export.pacing_report_writer import export_pacing_artifacts
 from src.export.scene_builder import build_scenes
 from src.export.visual_builder import build_shot_visuals, resolve_shot_image
 from src.visuals.asset_check import AssetChecker
@@ -66,6 +67,7 @@ class RemotionPropsExporter:
         words_map: Optional[Dict[str, List[Dict[str, Any]]]] = None,
         audio_files_map: Optional[Dict[str, Path]] = None,
         story_rules_path: str = "config/story_rules.json",
+        include_pacing_summary: Optional[bool] = None,
     ) -> RenderProps:
         video_cfg = self.settings.get("video", {})
         fps = video_cfg.get("fps", 24)
@@ -177,6 +179,10 @@ class RemotionPropsExporter:
             grain=bool(visuals_cfg.get("film_grain", True)),
         )
 
+        pacing_summary = export_pacing_artifacts(
+            storyboard, scenes, output_dir, fps, self.root, include_pacing_summary,
+        )
+
         props = RenderProps(
             schema_version=1,
             chapter_id=chapter_id,
@@ -188,6 +194,7 @@ class RemotionPropsExporter:
             ambience=ambience_props,
             bgm=bgm_prop,
             style=style_prop,
+            pacing_summary=pacing_summary,
         )
 
         props_dict = props.model_dump(mode="json", by_alias=True)
@@ -210,6 +217,7 @@ class RemotionPropsExporter:
         words_map: Optional[Dict[str, List[Dict[str, Any]]]] = None,
         audio_files_map: Optional[Dict[str, Path]] = None,
         story_rules_path: str = "config/story_rules.json",
+        include_pacing_summary: Optional[bool] = None,
     ) -> RenderProps:
         if settings:
             self.settings = settings
@@ -221,4 +229,5 @@ class RemotionPropsExporter:
             words_map=words_map,
             audio_files_map=audio_files_map,
             story_rules_path=story_rules_path,
+            include_pacing_summary=include_pacing_summary,
         )

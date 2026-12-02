@@ -165,6 +165,13 @@ class Bgm(ContractModel):
             return [tuple(item) if isinstance(item, list) else item for item in v]
         return v
 
+class PacingSummary(ContractModel):
+    peak_end_ok: bool
+    zeigarnik_gaps: int = Field(ge=0)
+    attention_stagnation_count: int = Field(ge=0)
+    subtitle_overload_count: int = Field(ge=0)
+    warning_count: int = Field(ge=0)
+
 class RenderProps(ContractModel):
     schema_version: Literal[1]
     chapter_id: str
@@ -176,3 +183,4 @@ class RenderProps(ContractModel):
     ambience: List[Ambience]
     bgm: Optional[Bgm]
     style: Style
+    pacing_summary: Optional[PacingSummary] = None
